@@ -6,7 +6,7 @@ A free, browser-based **Vedic transit calendar and horoscope transit tool** for 
 - **Calendar times:** IST, calculated for New Delhi
 - **Calendar range:** 2025–2030
 - **Birth charts:** any date from 1800 to 2050, anywhere in the world
-**Live site:** [https://vedic-astro-tools.github.io/REPO-NAME/](https://nikksbuild12.github.io/astro-vedic-gochar/)
+**Live site:** https://nikksbuild12.github.io/astro-vedic-gochar/
  
 ---
  
