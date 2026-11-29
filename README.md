@@ -1,1 +1,101 @@
-# astro-vedic-gochar
+# Graha Gochar Calendar
+ 
+A free, browser-based **Vedic transit calendar and horoscope transit tool** for students and practitioners of Jyotisha.
+ 
+- **Zodiac:** sidereal (nirayana), **Lahiri (Chitrapaksha)** ayanamsha
+- **Calendar times:** IST, calculated for New Delhi
+- **Calendar range:** 2025–2030
+- **Birth charts:** any date from 1800 to 2050, anywhere in the world
+**Live site:** https://vedic-astro-tools.github.io/REPO-NAME/ (replace `REPO-NAME` with this repository's name)
+ 
+---
+ 
+## Features
+ 
+### Transit calendar
+- **Rashi entries** for Surya, Budha, Shukra, Mangala, Guru, Shani, Rahu and Ketu, with IST times. Entries made while retrograde are marked ℞.
+- **Nakshatra entries** for every graha, with the pada.
+- **Vakri / margi stations:** the moment each planet turns retrograde or direct, with its degree and nakshatra.
+- **Daily retrograde list** on each calendar day.
+- **Chandra (optional):** Moon nakshatra and rashi entries, Purnima ○ and Amavasya ● with exact times, and tithi changes.
+- **Day panel:** sunrise in New Delhi, the tithi and Moon nakshatra at sunrise, a North or South Indian chart, and a positions table (rashi, degree, nakshatra and its lord, pada).
+- **Views and filters:** Month, List and Year list views; filter by graha and by event type.
+### Horoscope transits
+- **Birth details:** search any town or city worldwide; latitude, longitude and time zone fill in automatically.
+- **Automatic UTC offset for the birth date,** including daylight saving and historical changes (for example, India used UTC+6:30 in 1942–45). You can still overwrite it.
+- **Birth time** in 24-hour format with seconds (HH:MM:SS).
+- **Birth chart and transit chart side by side,** North Indian (default) or South Indian. Transit houses can be counted from the natal Lagna or the natal Moon.
+- **Murti Nirnaya** for every sign change of Jupiter, Saturn, Rahu and Ketu, 2025–2030. The Murti in effect on the chosen date is highlighted.
+- **Double transit of Saturn and Jupiter:** activation status of all 12 houses from the Lagna and from the Moon, plus a 2025–2030 timeline of activation periods.
+- **Save, Delete and Clear Birth Details.** Saved horoscopes are stored only in your own browser.
+---
+ 
+## Methods
+ 
+### Murti Nirnaya
+At a planet's sign change, count the transiting Moon's rashi from the natal Moon's rashi, inclusively (the natal Moon's sign is 1):
+ 
+| Count from natal Moon | Murti | Indication |
+|---|---|---|
+| 1, 6, 11 | Swarna (gold) | Best |
+| 2, 5, 9 | Rajata (silver) | Good |
+| 3, 7, 10 | Tamra (copper) | Middling |
+| 4, 8, 12 | Loha (iron) | Weakest |
+ 
+### Double transit
+A house is activated when transiting **Saturn** and transiting **Jupiter** both influence the house **or its lord** by position, aspect or conjunction.
+- Saturn aspects the 3rd, 7th and 10th signs from itself; Jupiter the 5th, 7th and 9th; both influence the sign they occupy.
+- The Moon sign is treated at par with the Lagna, so both are shown.
+- Classically Saturn acts first and Jupiter then completes the activation. The tool marks a house active whenever both influences overlap.
+### Counting convention
+All house counts are **inclusive**: the reference sign is counted as 1.
+ 
+---
+ 
+## Accuracy
+ 
+Positions are calculated in the browser from published astronomical theories (no Swiss Ephemeris):
+ 
+- Mercury, Venus, Mars and Earth: JPL Keplerian orbital elements
+- Jupiter and Saturn: mean elements with Jupiter–Saturn perturbations
+- Sun: Meeus, *Astronomical Algorithms*
+- Moon: Meeus, *Astronomical Algorithms* ch. 47, longitude and latitude series
+- Rahu/Ketu: **true (osculating) node**, calculated from the Moon's orbit at each moment
+- Lagna: from local sidereal time and latitude
+Checked against Drik Panchang (Lahiri):
+ 
+| Body | Typical agreement |
+|---|---|
+| Moon (nakshatra changes) | 1–2 minutes |
+| Sun, Mercury, Venus, Mars, Jupiter | 5–30 minutes |
+| Saturn, Rahu/Ketu (true node) | about 1–3 hours |
+ 
+A test birth chart matched a published horoscope to within about 1′ for the Lagna and planets.
+ 
+**For muhurta-grade timing, confirm with a full ephemeris** (for example, Swiss Ephemeris or Jagannatha Hora).
+ 
+---
+ 
+## Privacy
+ 
+- **Birth details never leave your browser.** Saved horoscopes are kept in your browser's local storage on that device only.
+- Only the place name you type is sent to the place-search service, and only while you search.
+- No accounts, cookies or analytics.
+---
+ 
+## Using it
+ 
+Open the live site, or download `index.html` and open it in any modern browser. It is a single self-contained file with no installation. Worldwide place search needs an internet connection; without one, the built-in list of about 200 cities and manual latitude/longitude entry still work.
+ 
+---
+ 
+## Credits
+ 
+- Place search: [Open-Meteo](https://open-meteo.com/) geocoding API. Location data based on [GeoNames](https://www.geonames.org/).
+- Astronomical methods: Jean Meeus, *Astronomical Algorithms*; E.M. Standish, *Keplerian Elements for Approximate Positions of the Major Planets* (JPL).
+---
+ 
+## Disclaimer
+ 
+This tool is for study and reference. Astrological interpretation should be done by a qualified Jyotishi, alongside the dasha and the promise of the natal chart.
+ 
