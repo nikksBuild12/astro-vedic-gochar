@@ -95,6 +95,9 @@ tr.act td{background:var(--today)}.now{color:var(--saffron);font-size:12px}.yes{
 .pl-wrap{position:relative}.sug{position:absolute;top:100%;left:0;right:0;z-index:20;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:320px;overflow:auto;margin-top:4px}
 .sug div{padding:9px 12px;cursor:pointer;color:var(--ink);font-size:15px;line-height:1.3}.sug div small{display:block;color:var(--mute);font-size:12px}.sug div[aria-selected=true],.sug div:hover{background:var(--today)}
 .sug .sh{cursor:default;font-size:12px;color:var(--mute);padding:6px 12px;background:none!important}
+.anim input[type=range]{flex:1 1 220px;min-height:auto;padding:0;accent-color:var(--saffron);border:0;background:none}
+#aPlay{min-width:96px}.flash{animation:fl .9s ease-out}@keyframes fl{from{background:#ffd79a}to{background:transparent}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
 .hidden{display:none!important}
 @media(max-width:600px){.cell{min-height:64px;padding:4px}.ev span,.lun{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:5px;vertical-align:-1px;border:1.5px solid #4f7cae}.lun.full{background:#fff}.lun.new{background:#1b1d33}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.ctl .seg button{min-height:38px;font-size:14px;padding:0 10px}.h1sel{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}.h1sel select{min-height:38px;font-size:14px;padding:0 8px}
@@ -164,6 +167,10 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div class="card tctl">
       <div class="bar2"><span class="lbl">Transit moment</span><input id="tDate" type="date" aria-label="Transit date"><input id="tTime" type="time" aria-label="Transit time IST"><span class="mute">IST</span>
         <button type="button" id="tPrevM" aria-label="Back 30 days">«</button><button type="button" id="tPrev" aria-label="Back 1 day">‹</button><button type="button" id="tNext" aria-label="Forward 1 day">›</button><button type="button" id="tNextM" aria-label="Forward 30 days">»</button><button type="button" id="tNow">Now</button></div>
+      <div class="bar2 anim"><button type="button" id="aPlay" class="pri" aria-label="Play transit animation">▶ Play</button>
+        <label class="mute small" for="aStep">Step</label><select id="aStep" aria-label="Animation step"><option value="1">1 day</option><option value="7" selected>1 week</option><option value="30">1 month</option></select>
+        <label class="mute small" for="aSpeed">Speed</label><select id="aSpeed" aria-label="Animation speed"><option value="600">Slow</option><option value="250" selected>Normal</option><option value="90">Fast</option></select>
+        <input type="range" id="aSlider" aria-label="Transit date" step="1"><span id="aDate" class="lbl small"></span></div>
       <div class="bar2"><div class="seg" role="group" aria-label="Chart style"><button type="button" id="hcN" aria-pressed="true">North Indian</button><button type="button" id="hcS" aria-pressed="false">South Indian</button></div>
         <div class="seg" role="group" aria-label="Transit houses from"><button type="button" id="tvL" aria-pressed="true">Transit from Lagna</button><button type="button" id="tvM" aria-pressed="false">from Chandra</button></div></div>
     </div>
@@ -492,6 +499,7 @@ function renderMurti(tjd){
 function dtState(sSa,sJu,ref,h){const n=natal,hs=(ref+h-1)%12,lord=LORDS[hs],ls=sg(n.c[lord].lon);
   const sat=[infl(sSa,'Saturn',hs)?'H':'',infl(sSa,'Saturn',ls)?'L':''].join(''),jup=[infl(sJu,'Jupiter',hs)?'H':'',infl(sJu,'Jupiter',ls)?'L':''].join('');
   return{hs,lord,sat,jup,on:!!(sat&&jup)}}
+let dtKey='';
 function renderDT(t,tjd){
   const n=natal,sSa=sg(t.Saturn.lon),sJu=sg(t.Jupiter.lon);
   const via=v=>v===''?'<span class="mute">—</span>':v==='HL'?'house + lord':v==='H'?'house':'lord';
@@ -501,6 +509,10 @@ function renderDT(t,tjd){
   // timeline from daily data
   const N=D.planets.length,iS=D.planets.indexOf('Saturn'),iJ=D.planets.indexOf('Jupiter'),days=D.daily.length/N;
   const ref=$('dtRef').value==='moon'?n.moon:n.lag,t0=Date.parse(D.start+'T00:00:00Z');
+  const mk=Math.min(Math.max((tjd-istStrToJd(D.start,'00:00'))/days,0),1)*100;
+  const key=n.jd+'|'+n.lat+'|'+ref;
+  if(key===dtKey&&$('dtMark')){$('dtMark').style.left=mk+'%';return}
+  dtKey=key;
   let rows='';
   for(let k=1;k<=12;k++){let segs='',start=null,lastVia='';
     for(let i=0;i<=days;i++){let on=false,v='';
@@ -509,9 +521,8 @@ function renderDT(t,tjd){
       if(!on&&start!==null){const a=new Date(t0+start*864e5).toISOString().slice(0,10),b=new Date(t0+(i-1)*864e5).toISOString().slice(0,10);
         segs+=`<span class="seg2" style="left:${start/days*100}%;width:${Math.max((i-start)/days*100,.3)}%" title="${a} → ${b} (${lastVia}; H = house, L = lord)"></span>`;start=null}}
     const hs=(ref+k-1)%12;rows+=`<div class="tl"><div class="tlh">${k} · ${RASHI[hs]}</div><div class="tlb">${segs}</div></div>`}
-  const mk=Math.min(Math.max((tjd-istStrToJd(D.start,'00:00'))/days,0),1)*100;
   let yrs='';for(let y=D.range[0];y<=D.range[1];y++){yrs+=`<span style="left:${(Date.parse(y+'-01-01T00:00:00Z')-t0)/864e5/days*100}%">${y}</span>`}
-  $('dtTL').innerHTML=`<div class="tl"><div class="tlh"></div><div class="tlb yrs">${yrs}</div></div>${rows}<div class="tl"><div class="tlh"></div><div class="tlb mark"><i style="left:${mk}%"></i></div></div>`;
+  $('dtTL').innerHTML=`<div class="tl"><div class="tlh"></div><div class="tlb yrs">${yrs}</div></div>${rows}<div class="tl"><div class="tlh"></div><div class="tlb mark"><i id="dtMark" style="left:${mk}%"></i></div></div>`;
 }
 
 const CTZ={'India':'Asia/Kolkata','Nepal':'Asia/Kathmandu','Pakistan':'Asia/Karachi','Bangladesh':'Asia/Dhaka','Sri Lanka':'Asia/Colombo','Myanmar':'Asia/Yangon','UK':'Europe/London','Ireland':'Europe/Dublin','Portugal':'Europe/Lisbon','France':'Europe/Paris','Germany':'Europe/Berlin','Netherlands':'Europe/Amsterdam','Belgium':'Europe/Brussels','Switzerland':'Europe/Zurich','Italy':'Europe/Rome','Spain':'Europe/Madrid','Austria':'Europe/Vienna','Sweden':'Europe/Stockholm','Norway':'Europe/Oslo','Denmark':'Europe/Copenhagen','Poland':'Europe/Warsaw','Czechia':'Europe/Prague','Greece':'Europe/Athens','Turkey':'Europe/Istanbul','Russia':'Europe/Moscow','UAE':'Asia/Dubai','Oman':'Asia/Muscat','Qatar':'Asia/Qatar','Saudi Arabia':'Asia/Riyadh','Kuwait':'Asia/Kuwait','Bahrain':'Asia/Bahrain','Iran':'Asia/Tehran','Singapore':'Asia/Singapore','Malaysia':'Asia/Kuala_Lumpur','Thailand':'Asia/Bangkok','Indonesia':'Asia/Jakarta','Hong Kong':'Asia/Hong_Kong','China':'Asia/Shanghai','Japan':'Asia/Tokyo','South Korea':'Asia/Seoul','Philippines':'Asia/Manila','New Zealand':'Pacific/Auckland','Fiji':'Pacific/Fiji','Kenya':'Africa/Nairobi','Uganda':'Africa/Kampala','Tanzania':'Africa/Dar_es_Salaam','South Africa':'Africa/Johannesburg','Nigeria':'Africa/Lagos','Egypt':'Africa/Cairo','Mauritius':'Indian/Mauritius','Trinidad':'America/Port_of_Spain','Guyana':'America/Guyana','Suriname':'America/Paramaribo','Brazil':'America/Sao_Paulo','Mexico':'America/Mexico_City'};
@@ -560,6 +571,17 @@ function placeSearchInit(){
   $('hDate').onchange=autoOffset;$('hTime').onchange=autoOffset;
   $('hTime').oninput=e=>{const el=e.target,f=fmtTime(el.value);if(f!==el.value)el.value=f};
 }
+let aTimer=null,lastSigns=null;
+const dayIdxOf=ds=>Math.round((Date.parse(ds+'T00:00:00Z')-Date.parse(D.start+'T00:00:00Z'))/864e5);
+function syncSlider(){const i=dayIdxOf($('tDate').value);$('aSlider').value=i;$('aDate').textContent=$('tDate').value}
+function stopAnim(){clearInterval(aTimer);aTimer=null;$('aPlay').textContent='▶ Play';$('aPlay').setAttribute('aria-label','Play transit animation')}
+function stepAnim(){const step=+$('aStep').value,x=new Date($('tDate').value+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+step);
+  const iso=x.toISOString().slice(0,10),max=+$('aSlider').max;
+  if(dayIdxOf(iso)>max){stopAnim();return}
+  $('tDate').value=iso;renderHoro();syncSlider();flashChanges()}
+function flashChanges(){if(!natal)return;const t=EPH.chart(transitJd(),null,null),now=HP.map(p=>sg(t[p].lon));
+  if(lastSigns){const rows=$('trPos').tBodies[0].rows;HP.forEach((p,i)=>{if(now[i]!==lastSigns[i]&&rows[i]){rows[i].classList.remove('flash');void rows[i].offsetWidth;rows[i].classList.add('flash')}})}
+  lastSigns=now}
 function initHoro(){
   placeSearchInit();
   const nw=nowIST();$('tDate').value=nw.d;$('tTime').value=nw.t;
@@ -572,7 +594,7 @@ function initHoro(){
   $('hDel').onclick=()=>{const i=$('hSaved').value;if(i===''){setMsg('Choose a saved horoscope to delete.');return}const nm=charts[+i].name;charts.splice(+i,1);
     try{localStorage.setItem('gochar-charts',JSON.stringify(charts))}catch(e){}savedList();setMsg(`Deleted “${nm}”.`)};
   $('hClear').onclick=()=>{['hName','hDate','hTime','hPlace','hLat','hLon','hTz','hZone'].forEach(id=>$(id).value='');
-    natal=null;tzManual=false;showSug([]);$('hSaved').value='';
+    stopAnim();natal=null;tzManual=false;showSug([]);$('hSaved').value='';
     try{localStorage.removeItem('gochar-last')}catch(e){}
     renderHoro();setMsg('');$('hName').focus()};
   const shift=d=>{const x=new Date($('tDate').value+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+d);$('tDate').value=x.toISOString().slice(0,10);renderHoro()};
@@ -582,9 +604,18 @@ function initHoro(){
   $('tvL').onclick=()=>{tview='lagna';renderHoro()};$('tvM').onclick=()=>{tview='moon';renderHoro()};
   $('hcN').onclick=()=>{chartStyle='north';try{localStorage.setItem('gochar-cs','north')}catch(e){}renderHoro();renderDay()};
   $('hcS').onclick=()=>{chartStyle='south';try{localStorage.setItem('gochar-cs','south')}catch(e){}renderHoro();renderDay()};
+  const sl=$('aSlider');sl.min=0;sl.max=D.daily.length/D.planets.length-1;
+  sl.oninput=()=>{const d=new Date(Date.parse(D.start+'T00:00:00Z')+(+sl.value)*864e5).toISOString().slice(0,10);$('tDate').value=d;$('aDate').textContent=d;renderHoro();flashChanges()};
+  $('aPlay').onclick=()=>{if(aTimer){stopAnim();return}if(!natal)return;
+    if(dayIdxOf($('tDate').value)>=+sl.max||dayIdxOf($('tDate').value)<0){$('tDate').value=D.start}
+    lastSigns=null;flashChanges();$('aPlay').textContent='❚❚ Pause';$('aPlay').setAttribute('aria-label','Pause transit animation');aTimer=setInterval(stepAnim,+$('aSpeed').value)};
+  $('aSpeed').onchange=()=>{if(aTimer){clearInterval(aTimer);aTimer=setInterval(stepAnim,+$('aSpeed').value)}};
+  ['tDate','tPrev','tNext','tPrevM','tNextM','tNow'].forEach(id=>$(id).addEventListener('click',()=>{if(id!=='tDate')setTimeout(syncSlider,0)}));
+  $('tDate').addEventListener('change',syncSlider);
+  syncSlider();
   renderHoro();
 }
-function setTab(t){$('calBar').classList.toggle('hidden',t!=='cal');$('calView').classList.toggle('hidden',t!=='cal');$('horoView').classList.toggle('hidden',t!=='horo');
+function setTab(t){if(t!=='horo'&&aTimer)stopAnim();$('calBar').classList.toggle('hidden',t!=='cal');$('calView').classList.toggle('hidden',t!=='cal');$('horoView').classList.toggle('hidden',t!=='horo');
   $('tabCal').setAttribute('aria-pressed',t==='cal');$('tabHoro').setAttribute('aria-pressed',t==='horo');
   $('hcN').setAttribute('aria-pressed',chartStyle==='north');$('hcS').setAttribute('aria-pressed',chartStyle!=='north');
   if(t==='horo')renderHoro();try{history.replaceState(null,'',t==='horo'?'#horoscope':'#calendar')}catch(e){}}
