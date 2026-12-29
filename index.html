@@ -133,6 +133,8 @@ tr.act td{background:var(--today)}.now{color:var(--saffron);font-size:12px}.yes{
  #tara .small{display:block;font-size:11px}
  .pos td:first-child{white-space:nowrap}
 }
+.acct{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 14px;background:light-dark(#fbfaf7,#1d2040)}
+.acrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.acrow .small{flex:1 1 100%}.acrow input{flex:1 1 220px;width:auto}.acmsg{margin:6px 0 0;color:var(--mute);min-height:0}.acmsg:empty{display:none}
 .hidden{display:none!important}
 .lun{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:5px;vertical-align:-1px;border:1.5px solid #4f7cae}.lun.full{background:#fff}.lun.new{background:#1b1d33}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.ctl .seg button{min-height:38px;font-size:14px;padding:0 10px}.h1sel{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}.h1sel select{min-height:38px;font-size:14px;padding:0 8px}
@@ -183,6 +185,13 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div id="hFormSlot"></div>
   <form class="card" id="hForm" autocomplete="off">
     <h2>Birth details</h2>
+    <div class="acct" id="acct">
+      <div id="acOut" class="acrow"><span class="small">Sign in to keep saved horoscopes on all your devices (optional).</span>
+        <input id="acEmail" type="email" placeholder="your@email.com" autocomplete="email" aria-label="Email for sign-in"><button type="button" id="acSend">Send sign-in link</button></div>
+      <div id="acIn" class="acrow hidden"><span class="small">Signed in as <b id="acWho"></b>. Saved horoscopes sync to your account.</span>
+        <button type="button" id="acImport" class="hidden"></button><button type="button" id="acOutBtn">Sign out</button></div>
+      <p id="acMsg" class="small acmsg" role="status"></p>
+    </div>
     <div class="hgrid">
       <label class="f">Name<input id="hName" placeholder="e.g. Self"></label>
       <label class="f">Date of birth<input id="hDate" type="date" min="1800-01-01" max="2050-12-31"></label>
@@ -196,7 +205,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     
     <div class="bar2"><button type="submit" class="pri">Show horoscope</button><button type="button" id="hSave">Save</button>
       <select id="hSaved" aria-label="Saved horoscopes"></select><button type="button" id="hDel">Delete</button><button type="button" id="hClear">Clear Birth Details</button></div>
-    <p class="mute small" id="hZoneNote">Pick a place and the UTC offset is worked out for the birth date from the time-zone database, including daylight saving and wartime time (e.g. India +6:30 in 1942–45). You can still overwrite it. Place search: <a href="https://open-meteo.com/">Open-Meteo</a> geocoding; location data based on <a href="https://www.geonames.org/">GeoNames</a>. Saved horoscopes stay in this browser only.</p>
+    <p class="mute small" id="hZoneNote">Pick a place and the UTC offset is worked out for the birth date from the time-zone database, including daylight saving and wartime time (e.g. India +6:30 in 1942–45). You can still overwrite it. Place search: <a href="https://open-meteo.com/">Open-Meteo</a> geocoding; location data based on <a href="https://www.geonames.org/">GeoNames</a>. Signed out, saved horoscopes stay in this browser only. Signed in, they are stored in your account (Supabase) so you can open them on any device; only you can see them.</p>
     <p id="hMsg" class="msg" role="status"></p>
   </form>
   <div id="hOut" class="hidden hcol">
@@ -418,7 +427,7 @@ function init(){
   const pick=t=>{const c=t.closest('.cell');if(c){sel=c.dataset.d;render()}};
   $('grid').onclick=e=>pick(e.target);
   $('grid').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target)}};
-  initHoro();
+  initHoro();authStart();
   $('tabCal').onclick=()=>setTab('cal');$('tabHoro').onclick=()=>setTab('horo');
   $('tabPr').onclick=()=>setTab('pr');$('tabPan').onclick=()=>setTab('pan');prashnaInit();
   if(location.hash==='#horoscope')setTab('horo');if(location.hash==='#prashna')setTab('pr');if(location.hash==='#panchang'||!['#horoscope','#prashna','#calendar'].includes(location.hash))setTab('pan');
@@ -677,11 +686,14 @@ function initHoro(){
   savedList();
   try{const l=JSON.parse(localStorage.getItem('gochar-last')||'null');if(l){fillForm(l);computeNatal()}}catch(e){}
   $('hForm').onsubmit=e=>{e.preventDefault();if(computeNatal()){renderHoro();renderBirthPanch()}};
-  $('hSave').onclick=()=>{if(!computeNatal())return;const f=readForm();const i=charts.findIndex(c=>c.name===f.name&&c.date===f.date);if(i>=0)charts[i]=f;else charts.push(f);
+  $('hSave').onclick=async()=>{if(!computeNatal())return;const f=readForm();
+    if(sbUser){setMsg('Saving to your account…');try{await cloudSave(f);await cloudLoad();setMsg(`Saved “${f.name}” to your account.`)}catch(e){setMsg('Could not save to your account: '+e.message)}renderHoro();return}
+    const i=charts.findIndex(c=>c.name===f.name&&c.date===f.date);if(i>=0)charts[i]=f;else charts.push(f);
     try{localStorage.setItem('gochar-charts',JSON.stringify(charts))}catch(e){}savedList();setMsg(`Saved “${f.name}” in this browser.`);renderHoro()};
   $('hSaved').onchange=e=>{const c=charts[+e.target.value];if(c){fillForm(c);if(computeNatal()){renderHoro();renderBirthPanch()}}};
-  $('hDel').onclick=()=>{const i=$('hSaved').value;if(i===''){setMsg('Choose a saved horoscope to delete.');return}const nm=charts[+i].name;charts.splice(+i,1);
-    try{localStorage.setItem('gochar-charts',JSON.stringify(charts))}catch(e){}savedList();setMsg(`Deleted “${nm}”.`)};
+  $('hDel').onclick=async()=>{const i=$('hSaved').value;if(i===''){setMsg('Choose a saved horoscope to delete.');return}const c=charts[+i],nm=c.name;
+    if(sbUser&&c._id){try{await cloudDelete(c);await cloudLoad();setMsg(`Deleted “${nm}” from your account.`)}catch(e){setMsg('Could not delete: '+e.message)}return}
+    charts.splice(+i,1);try{localStorage.setItem('gochar-charts',JSON.stringify(charts))}catch(e){}savedList();setMsg(`Deleted “${nm}”.`)};
   $('hClear').onclick=()=>{['hName','hDate','hTime','hPlace','hLat','hLon','hTz','hZone'].forEach(id=>$(id).value='');
     stopAnim();natal=null;tzManual=false;showSug([]);$('hSaved').value='';
     try{localStorage.removeItem('gochar-last')}catch(e){}
@@ -1111,11 +1123,52 @@ function renderTara(t){const n=natal,bp=panchang(n.jd,n.date,n.lat,n.lon,n.tz),n
   $('cbala').innerHTML=`<b>Chandra bala:</b> transit Moon in ${RASHI[sg(tm)]}, ${ord(cb)} from the natal Moon (${RASHI[n.moon]}) — ${cbGood?'<b class="yes">favourable</b>':'<span class="bad">unfavourable</span>'} (favourable: 1, 3, 6, 7, 10, 11).`;
 }
 
-function setTab(t){if(t!=='horo'&&aTimer)stopAnim();$('calBar').classList.toggle('hidden',t!=='cal');$('calView').classList.toggle('hidden',t!=='cal');$('horoView').classList.toggle('hidden',t!=='horo');$('prashView').classList.toggle('hidden',t!=='pr');$('panView').classList.toggle('hidden',t!=='pan');
+// ---------- Account sign-in and horoscope sync (Supabase) ----------
+const SB_URL='https://nixeicjomzrdlqxerjac.supabase.co',SB_KEY='sb_publishable_1CmQg7Je9YefsCqZ0UbL2A_Wb43S7RG';
+let sb=null,sbUser=null,curTab='pan',localCharts=charts;
+const authHashPending={v:/(access_token|error_description|error_code)=/.test(location.hash)};
+const authHashErr=(()=>{try{const h=new URLSearchParams(location.hash.slice(1));return h.get('error_description')}catch(e){return null}})();
+const acMsg=t=>{$('acMsg').textContent=t};
+function acctRender(){const on=!!sbUser;$('acOut').classList.toggle('hidden',on);$('acIn').classList.toggle('hidden',!on);if(on)$('acWho').textContent=sbUser.email||'your account'}
+function offerImport(){const pend=localCharts.filter(l=>!charts.some(c=>c.name===l.name&&c.date===l.date));const b=$('acImport');
+  b.classList.toggle('hidden',!sbUser||!pend.length);b.textContent=`Copy ${pend.length} horoscope${pend.length===1?'':'s'} saved in this browser to my account`;return pend}
+async function cloudLoad(){const {data,error}=await sb.from('horoscopes').select('id,name,birth_date,details').order('name');
+  if(error){acMsg('Could not load horoscopes from your account: '+error.message);return}
+  charts=data.map(r=>({...(r.details||{}),name:r.name,date:r.birth_date,_id:r.id}));savedList();offerImport()}
+async function cloudSave(f){const details={time:f.time,place:f.place,lat:f.lat,lon:f.lon,tz:f.tz,zone:f.zone};
+  const {error}=await sb.from('horoscopes').upsert({user_id:sbUser.id,name:f.name,birth_date:f.date,details,updated_at:new Date().toISOString()},{onConflict:'user_id,name,birth_date'});
+  if(error)throw error}
+async function cloudDelete(c){const {error}=await sb.from('horoscopes').delete().eq('id',c._id);if(error)throw error}
+function finishAuthHash(){if(!authHashPending.v)return;authHashPending.v=false;
+  try{history.replaceState(null,'',location.pathname+location.search+({pan:'#panchang',cal:'#calendar',horo:'#horoscope',pr:'#prashna'}[curTab]||''))}catch(e){}}
+function authStart(){
+  if(authHashErr)acMsg('Sign-in link problem: '+authHashErr+'. Request a new link below.');
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.async=true;
+  s.onerror=()=>{acMsg('Account sign-in is unavailable here (no connection to the sign-in service). Horoscopes are saved in this browser.');finishAuthHash()};
+  s.onload=()=>{try{
+    sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+    sb.auth.onAuthStateChange((ev,session)=>{const u=session?session.user:null,changed=(u&&u.id)!==(sbUser&&sbUser.id);sbUser=u;acctRender();
+      if(changed){if(u){cloudLoad();if(ev==='SIGNED_IN')acMsg('Signed in. Saved horoscopes now sync to your account.')}else{charts=localCharts;savedList();$('acImport').classList.add('hidden')}}
+      if(ev==='INITIAL_SESSION'||ev==='SIGNED_IN')finishAuthHash()});
+  }catch(e){acMsg('Account sign-in could not start: '+e.message);finishAuthHash()}};
+  document.head.appendChild(s);
+  const send=async()=>{const em=$('acEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){acMsg('Enter a valid email address.');return}
+    if(!sb){acMsg('The sign-in service is not available right now.');return}
+    $('acSend').disabled=true;acMsg('Sending…');
+    const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});$('acSend').disabled=false;
+    acMsg(error?'Could not send the link: '+error.message:`Check ${em} for a sign-in link (it can take a minute; look in spam too). Open it on the device you want to use.`)};
+  $('acSend').onclick=send;$('acEmail').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();send()}};
+  $('acOutBtn').onclick=async()=>{if(sb)await sb.auth.signOut();acMsg('Signed out. Horoscopes saved in this browser are shown.')};
+  $('acImport').onclick=async()=>{const pend=offerImport();let n=0;$('acImport').disabled=true;
+    for(const c of pend){try{await cloudSave(c);n++}catch(e){acMsg('Copy stopped: '+e.message);break}}
+    $('acImport').disabled=false;await cloudLoad();acMsg(`Copied ${n} horoscope${n===1?'':'s'} to your account.`)};
+}
+
+function setTab(t){curTab=t;if(t!=='horo'&&aTimer)stopAnim();$('calBar').classList.toggle('hidden',t!=='cal');$('calView').classList.toggle('hidden',t!=='cal');$('horoView').classList.toggle('hidden',t!=='horo');$('prashView').classList.toggle('hidden',t!=='pr');$('panView').classList.toggle('hidden',t!=='pan');
   if(t==='pan'||t==='horo'){const f=$('hForm'),slot=$(t==='pan'?'panFormSlot':'hFormSlot');if(f.parentNode!==slot)slot.appendChild(f)}
   $('tabCal').setAttribute('aria-pressed',t==='cal');$('tabHoro').setAttribute('aria-pressed',t==='horo');$('tabPr').setAttribute('aria-pressed',t==='pr');$('tabPan').setAttribute('aria-pressed',t==='pan');if(t==='pan')renderBirthPanch();if(t==='pr'){pSync();renderPrashna()}
   $('hcN').setAttribute('aria-pressed',chartStyle==='north');$('hcS').setAttribute('aria-pressed',chartStyle!=='north');
-  if(t==='horo')renderHoro();try{history.replaceState(null,'',t==='horo'?'#horoscope':t==='pr'?'#prashna':t==='pan'?'#panchang':'#calendar')}catch(e){}}
+  if(t==='horo')renderHoro();if(!authHashPending.v)try{history.replaceState(null,'',t==='horo'?'#horoscope':t==='pr'?'#prashna':t==='pan'?'#panchang':'#calendar')}catch(e){}}
 
 D=JSON.parse(document.getElementById('gdata').textContent);init();
 }

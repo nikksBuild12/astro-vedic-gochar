@@ -37,7 +37,7 @@ A free, browser-based **Vedic transit calendar, horoscope transit tool and Prash
 - **Animated transits:** press **▶ Play** to move the transit date forward and watch the planets travel through the houses of the birth chart. Choose a step of 1 day, 1 week or 1 month and a speed, or drag the date slider to any date from 2025 to 2030. A planet's row flashes when it changes sign, and the double-transit timeline marker moves with the date.
 - **Murti Nirnaya** for every sign change of Jupiter, Saturn, Rahu and Ketu, 2025–2030. The Murti in effect on the chosen date is highlighted.
 - **Double transit of Saturn and Jupiter:** activation status of all 12 houses from the Lagna and from the Moon, plus a 2025–2030 timeline of activation periods.
-- **Save, Delete and Clear Birth Details.** Saved horoscopes are stored only in your own browser.
+- **Save, Delete and Clear Birth Details.** Signed out, saved horoscopes stay in your browser; signed in (optional, by email link), they sync to your account across devices.
 
 ### Prashna — Shatpanchashika
 - **Question box and Type of question:** type the question and choose its kind (e.g. lost article, return of a traveller, marriage, rain); the tool gathers the relevant slokas from all Adhyayas.
@@ -100,9 +100,10 @@ A test birth chart matched a published horoscope to within about 1′ for the La
 
 ## Privacy
 
-- **Birth details never leave your browser.** Saved horoscopes are kept in your browser's local storage on that device only.
+- **Signed out (the default):** birth details never leave your browser. Saved horoscopes are kept in your browser's local storage on that device only.
+- **Signed in (optional):** sign in with an email link to keep saved horoscopes on all your devices. They are stored in your own account with [Supabase](https://supabase.com/), protected so that only you can see or change them. Signing out leaves them in your account; you can delete any of them with **Delete**.
 - Only the place name you type is sent to the place-search service, and only while you search.
-- No accounts, cookies or analytics.
+- No cookies or analytics.
 
 ---
 
