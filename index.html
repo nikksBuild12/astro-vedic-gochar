@@ -98,12 +98,47 @@ tr.act td{background:var(--today)}.now{color:var(--saffron);font-size:12px}.yes{
 .anim input[type=range]{flex:1 1 220px;min-height:auto;padding:0;accent-color:var(--saffron);border:0;background:none}
 #aPlay{min-width:96px}.flash{animation:fl .9s ease-out}@keyframes fl{from{background:#ffd79a}to{background:transparent}}
 @media(prefers-reduced-motion:reduce){.flash{animation:none}}
+.qgrid{margin-bottom:10px}.f.qwide{grid-column:span 3}@media(max-width:700px){.f.qwide{grid-column:auto}}.qshow{font-weight:600;margin:0 0 4px}
+.fac{font-size:14px}.mini{font-size:14px}.bad{color:#b5121b;font-weight:600}details{margin:8px 0}summary{cursor:pointer;font-weight:600;font-size:14px}.fac th{width:34%;font-weight:600;color:var(--ink);vertical-align:top;font-size:13px;border-bottom:1px solid var(--line)}
+.rules{display:grid;gap:10px;margin-top:8px}.rule{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.rule header{background:none;color:inherit;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.rid{font-size:13px;color:var(--saffron);white-space:nowrap}.rt{font-weight:600}
+.rst{margin-left:auto;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.rr{margin:6px 0 4px;font-size:15px}.ro{margin:4px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}.ro li{margin:2px 0}
+#pChips .chip{min-height:36px;font-size:13px}#pChips .chip[aria-pressed=false]{opacity:1}
+@media(max-width:600px){
+ header{padding:16px 14px 14px}h1{font-size:26px}.sub{font-size:13px}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+ .tabs button,.tabs button:first-child,.tabs button:last-child{border-radius:10px;white-space:normal;line-height:1.2;min-height:44px;padding:6px 8px;font-size:14px}
+ .hwrap{padding:12px 10px 20px;gap:12px}.card{padding:14px 12px}
+ .card h2{font-size:18px}
+ .pos{font-size:13px}.pos td,.pos th{padding:5px 3px}
+ .tctl .bar2{gap:6px}.tctl input[type=date],.tctl input[type=time]{flex:1 1 40%}
+ .tctl button{min-width:44px;padding:0 10px}
+ .anim select{flex:1 1 30%}.anim input[type=range]{flex:1 1 100%;order:5}#aDate{order:6}
+ .tctl .seg{flex:1 1 100%}.tctl .seg button{flex:1;font-size:14px;padding:0 8px}
+ .fac th{width:40%}.fac td,.fac th{font-size:13px;padding:6px 4px}
+ .rule{padding:10px}.rr{font-size:14px}.ro{font-size:13px}.rst{margin-left:0}
+ #pChips .chip{font-size:12px;padding:0 10px}
+ .bar2 .seg{flex-wrap:wrap}.bar2 .seg button{flex:1 1 auto}
+ #tara td,#tara th,#murti td,#dtNow td{font-size:13px}
+ .filters{padding:10px}.chip{min-height:34px;font-size:13px;padding:0 10px}
+}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+@media(max-width:600px){
+ .hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.f.wide,.f.qwide{grid-column:1/-1}
+ label.f{font-size:12px}
+ .tctl .bar2:first-child .lbl{flex:1 1 100%}.tctl .ist{display:none}
+ .tctl .bar2:first-child button{flex:1 1 15%}
+ .anim label{display:none}.anim select{flex:1 1 40%}#aPlay{flex:1 1 100%}
+ #tara .small{display:block;font-size:11px}
+ .pos td:first-child{white-space:nowrap}
+}
 .hidden{display:none!important}
-@media(max-width:600px){.cell{min-height:64px;padding:4px}.ev span,.lun{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:5px;vertical-align:-1px;border:1.5px solid #4f7cae}.lun.full{background:#fff}.lun.new{background:#1b1d33}
+.lun{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:5px;vertical-align:-1px;border:1.5px solid #4f7cae}.lun.full{background:#fff}.lun.new{background:#1b1d33}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.ctl .seg button{min-height:38px;font-size:14px;padding:0 10px}.h1sel{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}.h1sel select{min-height:38px;font-size:14px;padding:0 8px}
 .north{width:100%;height:auto;display:block}.north .ln{stroke:light-dark(#1f2463,#6c73d6);stroke-width:2;fill:none}.north .sg{font:600 13px Hind,sans-serif;fill:var(--mute)}.north .pl{font:700 15px Hind,sans-serif}.north .mid{font:13px Hind,sans-serif;fill:var(--mute)}
 .pan{font-size:14px;margin:0 0 10px;color:var(--mute)}.pan b{color:var(--ink);font-weight:600}
-.rx{display:none}.ev{display:inline-flex}.cell .evs{display:flex;flex-wrap:wrap;gap:2px}.dow div{padding:6px 2px;text-align:center}
+@media(max-width:600px){.cell{min-height:64px;padding:4px}.ev span,.rx{display:none}.ev{display:inline-flex}.cell .evs{display:flex;flex-wrap:wrap;gap:2px}.dow div{padding:6px 2px;text-align:center}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}}
 @media(prefers-reduced-motion:no-preference){.cell{transition:background .15s}}
 </style>
@@ -113,7 +148,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <header>
   <h1>Graha Gochar Calendar</h1>
   <p class="sub">Sidereal zodiac · Lahiri (Chitrapaksha) ayanamsha · times in IST for New Delhi · 2025–2030</p>
-  <div class="seg tabs" role="group" aria-label="Section"><button id="tabCal" aria-pressed="true">Transit calendar</button><button id="tabHoro" aria-pressed="false">Horoscope transits</button></div>
+  <div class="seg tabs" role="group" aria-label="Section"><button id="tabPan" aria-pressed="false">Birth Panchang</button><button id="tabCal" aria-pressed="true">Transit calendar</button><button id="tabHoro" aria-pressed="false">Horoscope transits</button><button id="tabPr" aria-pressed="false">Prashna · Shatpanchashika</button></div>
   <div class="bar" id="calBar">
     <button id="prev" aria-label="Previous month">‹</button>
     <select id="month" aria-label="Month"></select>
@@ -145,6 +180,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </main>
 </div>
 <section id="horoView" class="hidden hwrap">
+  <div id="hFormSlot"></div>
   <form class="card" id="hForm" autocomplete="off">
     <h2>Birth details</h2>
     <div class="hgrid">
@@ -165,7 +201,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </form>
   <div id="hOut" class="hidden hcol">
     <div class="card tctl">
-      <div class="bar2"><span class="lbl">Transit moment</span><input id="tDate" type="date" aria-label="Transit date"><input id="tTime" type="time" aria-label="Transit time IST"><span class="mute">IST</span>
+      <div class="bar2"><span class="lbl">Transit moment</span><input id="tDate" type="date" aria-label="Transit date"><input id="tTime" type="time" aria-label="Transit time IST"><span class="mute ist">IST</span>
         <button type="button" id="tPrevM" aria-label="Back 30 days">«</button><button type="button" id="tPrev" aria-label="Back 1 day">‹</button><button type="button" id="tNext" aria-label="Forward 1 day">›</button><button type="button" id="tNextM" aria-label="Forward 30 days">»</button><button type="button" id="tNow">Now</button></div>
       <div class="bar2 anim"><button type="button" id="aPlay" class="pri" aria-label="Play transit animation">▶ Play</button>
         <label class="mute small" for="aStep">Step</label><select id="aStep" aria-label="Animation step"><option value="1">1 day</option><option value="7" selected>1 week</option><option value="30">1 month</option></select>
@@ -176,10 +212,14 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     </div>
     <div class="pair">
       <div class="card"><h2 id="natTitle">Birth chart</h2><p class="mute small" id="natSub"></p><div id="natChart" class="cbox"></div>
-        <table class="stack" id="natPos"><thead><tr><th>Graha</th><th>Rashi</th><th>Degree</th><th>Nakshatra · pada</th></tr></thead><tbody></tbody></table></div>
+        <div class="scroll"><table class="pos" id="natPos"><thead><tr><th>Graha</th><th>Rashi</th><th>Degree</th><th>Nakshatra · pada</th></tr></thead><tbody></tbody></table></div></div>
       <div class="card"><h2>Transit (Gochar)</h2><p class="mute small" id="trSub"></p><div id="trChart" class="cbox"></div>
-        <table class="stack" id="trPos"><thead><tr><th>Graha</th><th>Rashi</th><th>Degree</th><th>Nakshatra · pada</th><th>From Lagna</th><th>From Moon</th></tr></thead><tbody></tbody></table></div>
+        <div class="scroll"><table class="pos" id="trPos"><thead><tr><th>Graha</th><th>Rashi</th><th>Degree</th><th>Nakshatra · pada</th><th>From Lagna</th><th>From Moon</th></tr></thead><tbody></tbody></table></div></div>
     </div>
+    <div class="card"><h2>Tara bala and Chandra bala on the transit date</h2>
+      <p class="small" id="cbala"></p>
+      <div class="scroll"><table id="tara"><thead><tr><th>Graha</th><th>Transit nakshatra</th><th>Count</th><th>Tara</th></tr></thead><tbody></tbody></table></div>
+      <p class="mute small">Count the transiting planet's nakshatra from the Janma nakshatra (inclusive), in three rounds of nine: Janma (Anujanma, Trijanma), Sampat, Vipat, Kshema, Pratyari, Sadhaka, Naidhana, Mitra, Parama Mitra. Vipat, Pratyari and Naidhana are unfavourable, as is the Janma tara.</p></div>
     <div class="card"><h2>Murti Nirnaya — Jupiter, Saturn, Rahu, Ketu</h2>
       <p class="mute small">At each sign change, count the transiting Moon's rashi from the natal Moon (inclusive): 1, 6, 11 Swarna (gold, best) · 2, 5, 9 Rajata (silver) · 3, 7, 10 Tamra (copper) · 4, 8, 12 Loha (iron, weakest). H/M = house of the new sign from natal Lagna / Moon. ≈ marks a Moon within 1.5° of a sign edge.</p>
       <div class="scroll"><table id="murti"><thead><tr><th>Ingress (IST)</th><th>Graha</th><th>Enters</th><th>Transit Moon</th><th>Count</th><th>Murti</th></tr></thead><tbody></tbody></table></div></div>
@@ -188,6 +228,54 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       <div class="scroll"><table id="dtNow"><thead><tr><th>House</th><th colspan="4">From Lagna — sign (lord) · Saturn · Jupiter · status</th><th colspan="4">From Moon — sign (lord) · Saturn · Jupiter · status</th></tr></thead><tbody></tbody></table></div>
       <div class="bar2" style="margin-top:14px"><h3 style="margin:0;font-size:16px">Activation timeline 2025–2030</h3><select id="dtRef" aria-label="Timeline reference"><option value="lagna">From Lagna</option><option value="moon">From Moon</option></select><span class="mute small">Hover a bar for dates. Orange tick = transit moment.</span></div>
       <div id="dtTL" class="tlwrap"></div></div>
+  </div>
+</section>
+<section id="panView" class="hidden hwrap">
+  <div id="panFormSlot"></div>
+  <p class="mute small" id="panEmpty">Enter the birth details above and press <b>Show horoscope</b> to see the Panchang of the birth.</p>
+  <div id="panOut" class="hidden hcol">
+    <div class="card"><h2 id="panTitle">Birth Panchang</h2><p class="mute small" id="panSub"></p>
+      <table id="panT" class="fac"><tbody></tbody></table>
+      <p class="mute small">Vara runs from sunrise to sunrise, so a birth before sunrise belongs to the previous day's vara. Ishta kala is the time elapsed since sunrise (1 ghati = 24 minutes, 1 pala = 24 seconds). Hora follows the Chaldean order from the vara lord. Lunar month by the Sun's rashi at the preceding new moon. Sunrise and sunset are for the birth place, in the birth's local time.</p></div>
+    <div class="pair">
+      <div class="card"><h2>Avakahada (from the Janma nakshatra)</h2><table id="avak" class="fac"><tbody></tbody></table></div>
+      <div class="card"><h2>Vimshottari dasha</h2><div id="dasa"></div><p class="mute small">Year of 365.25 days. Dates are approximate to a few days.</p></div>
+    </div>
+  </div>
+</section>
+<section id="prashView" class="hidden hwrap">
+  <div class="card">
+    <h2>Prashna (horary) — Shatpanchashika</h2>
+    <p class="mute small">Enter the question, choose its type, and cast the chart for the moment and place the question is put to the astrologer. The tool does not read the question's words: the type you choose decides which slokas are shown.</p>
+    <div class="hgrid qgrid">
+      <label class="f qwide">Question asked<input id="pQ" placeholder="e.g. Will my brother return from abroad this year?" autocomplete="off"></label>
+      <label class="f">Type of question<select id="pType" aria-label="Type of question"></select></label>
+    </div>
+    <div class="hgrid">
+      <label class="f">Date of query<input id="pDate" type="date"></label>
+      <label class="f">Time of query (local, 24-hr)<input id="pTime" inputmode="numeric" maxlength="8" placeholder="HH:MM:SS" autocomplete="off" spellcheck="false"></label>
+      <label class="f wide pl-wrap">Place of query<input id="pPlace" placeholder="e.g. New Delhi, Delhi" autocomplete="off"><div id="pSug" class="sug hidden" role="listbox"></div></label>
+      <label class="f">Latitude (N +)<input id="pLat" inputmode="decimal" placeholder="e.g. 28.61"></label>
+      <label class="f">Longitude (E +)<input id="pLon" inputmode="decimal" placeholder="e.g. 77.21"></label>
+      <label class="f">UTC offset (hours)<input id="pTz" inputmode="decimal" placeholder="auto"></label>
+      <label class="f">Time zone<input id="pZone" placeholder="e.g. Asia/Kolkata"></label>
+    </div>
+    <div class="bar2"><button type="button" id="pNowB" class="pri">Now</button>
+      <div class="seg" role="group" aria-label="Chart style"><button type="button" id="pcN" aria-pressed="true">North Indian</button><button type="button" id="pcS" aria-pressed="false">South Indian</button></div></div>
+    <p id="pMsg" class="msg" role="status"></p>
+  </div>
+  <div class="pair">
+    <div class="card"><h2>Prashna chart</h2><p class="qshow hidden" id="pQshow"></p><p class="mute small" id="pHead"></p><div id="pChart" class="cbox"></div></div>
+    <div class="card"><h2>Factors used by the rules</h2><table id="pFac" class="fac"><tbody></tbody></table>
+      <p class="mute small">Benefics: Jupiter, Venus, the waxing Moon, and Mercury unless joined with a malefic. Malefics: Sun, Mars, Saturn, the waning Moon. Rahu and Ketu are shown in the chart but not used by the rules. Aspects: 7th for all; Mars also 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th. Whole-sign houses, counted inclusively from the Lagna.</p></div>
+  </div>
+  <div class="card">
+    <div class="bar2" style="margin-top:0"><h2 style="margin:0">Shatpanchashika rules</h2><span id="pCount" class="mute small"></span></div>
+    <div class="bar2" id="pChips"></div>
+    <div class="bar2"><div class="seg" role="group" aria-label="Show"><button type="button" id="pShA" aria-pressed="true">Applicable to this chart</button><button type="button" id="pShAll" aria-pressed="false">All rules with results</button><button type="button" id="pShBook" aria-pressed="false">Rule book</button></div></div>
+    <p id="pChDesc" class="mute small"></p>
+    <div id="pRules" class="rules"></div>
+    <p class="mute small">Rules are paraphrased from the slokas. “For judgment” rules show the deciding factors; the reading is the astrologer's. Strength order is an approximation (dignity, kendra position, directional strength, retrogression, Moon's brightness).</p>
   </div>
 </section>
 <p class="note">Computed with JPL Keplerian orbital elements (Mercury–Mars) and Meeus/Schlyter theory with Jupiter–Saturn perturbations; Sun after Meeus; Chandra after Meeus ch. 47 (Moon nakshatra changes agree with Drik Panchang within 1–2 minutes); Rahu/Ketu are the <strong>true (osculating) nodes</strong>, computed from the Moon’s instantaneous orbit as Drik Panchang’s “True Rahu” (rashi entries agree within about 0–2 hours; the true node occasionally moves forward briefly, marked ↻). Tithi = (Moon − Sun) ÷ 12°; tithi and nakshatra “at sunrise” use New Delhi sunrise (upper limb, refraction). Checked against Drik Panchang (Lahiri): Sun, Mercury, Venus, Mars and Jupiter ingresses typically agree within 5–30 minutes; Saturn and Rahu/Ketu, being slow, within about 1–3 hours. Stations (vakri/margi) are the moments the geocentric speed reaches zero. Use a full ephemeris (Swiss Ephemeris/Jagannatha Hora) for muhurta-grade precision.</p>
@@ -332,7 +420,8 @@ function init(){
   $('grid').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e.target)}};
   initHoro();
   $('tabCal').onclick=()=>setTab('cal');$('tabHoro').onclick=()=>setTab('horo');
-  if(location.hash==='#horoscope')setTab('horo');
+  $('tabPr').onclick=()=>setTab('pr');$('tabPan').onclick=()=>setTab('pan');prashnaInit();
+  if(location.hash==='#horoscope')setTab('horo');if(location.hash==='#prashna')setTab('pr');if(location.hash==='#panchang'||!['#horoscope','#prashna','#calendar'].includes(location.hash))setTab('pan');
   document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft'&&e.altKey)go(-1);if(e.key==='ArrowRight'&&e.altKey)go(1)});
   render();
 }
@@ -484,7 +573,7 @@ function renderHoro(){
   ['tvL','tvM'].forEach(id=>$(id).setAttribute('aria-pressed',(id==='tvL')===(tview==='lagna')));
   $('natPos').tBodies[0].innerHTML=posRows(n.c,false);
   $('trPos').tBodies[0].innerHTML=posRows(t,true);
-  renderMurti(tjd);renderDT(t,tjd);
+  renderMurti(tjd);renderDT(t,tjd);renderTara(t);
 }
 function renderMurti(tjd){
   const n=natal,evs=D.events.filter(e=>e.k==='rashi'&&['Jupiter','Saturn','Rahu','Ketu'].includes(e.p));
@@ -587,16 +676,16 @@ function initHoro(){
   const nw=nowIST();$('tDate').value=nw.d;$('tTime').value=nw.t;
   savedList();
   try{const l=JSON.parse(localStorage.getItem('gochar-last')||'null');if(l){fillForm(l);computeNatal()}}catch(e){}
-  $('hForm').onsubmit=e=>{e.preventDefault();if(computeNatal())renderHoro()};
+  $('hForm').onsubmit=e=>{e.preventDefault();if(computeNatal()){renderHoro();renderBirthPanch()}};
   $('hSave').onclick=()=>{if(!computeNatal())return;const f=readForm();const i=charts.findIndex(c=>c.name===f.name&&c.date===f.date);if(i>=0)charts[i]=f;else charts.push(f);
     try{localStorage.setItem('gochar-charts',JSON.stringify(charts))}catch(e){}savedList();setMsg(`Saved “${f.name}” in this browser.`);renderHoro()};
-  $('hSaved').onchange=e=>{const c=charts[+e.target.value];if(c){fillForm(c);if(computeNatal())renderHoro()}};
+  $('hSaved').onchange=e=>{const c=charts[+e.target.value];if(c){fillForm(c);if(computeNatal()){renderHoro();renderBirthPanch()}}};
   $('hDel').onclick=()=>{const i=$('hSaved').value;if(i===''){setMsg('Choose a saved horoscope to delete.');return}const nm=charts[+i].name;charts.splice(+i,1);
     try{localStorage.setItem('gochar-charts',JSON.stringify(charts))}catch(e){}savedList();setMsg(`Deleted “${nm}”.`)};
   $('hClear').onclick=()=>{['hName','hDate','hTime','hPlace','hLat','hLon','hTz','hZone'].forEach(id=>$(id).value='');
     stopAnim();natal=null;tzManual=false;showSug([]);$('hSaved').value='';
     try{localStorage.removeItem('gochar-last')}catch(e){}
-    renderHoro();setMsg('');$('hName').focus()};
+    renderHoro();renderBirthPanch();setMsg('');$('hName').focus()};
   const shift=d=>{const x=new Date($('tDate').value+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+d);$('tDate').value=x.toISOString().slice(0,10);renderHoro()};
   $('tPrev').onclick=()=>shift(-1);$('tNext').onclick=()=>shift(1);$('tPrevM').onclick=()=>shift(-30);$('tNextM').onclick=()=>shift(30);
   $('tNow').onclick=()=>{const w=nowIST();$('tDate').value=w.d;$('tTime').value=w.t;renderHoro()};
@@ -615,10 +704,418 @@ function initHoro(){
   syncSlider();
   renderHoro();
 }
-function setTab(t){if(t!=='horo'&&aTimer)stopAnim();$('calBar').classList.toggle('hidden',t!=='cal');$('calView').classList.toggle('hidden',t!=='cal');$('horoView').classList.toggle('hidden',t!=='horo');
-  $('tabCal').setAttribute('aria-pressed',t==='cal');$('tabHoro').setAttribute('aria-pressed',t==='horo');
+// ---------- Prashna: Shatpanchashika rule engine ----------
+const G7=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'];
+const SP_ASP={Sun:[7],Moon:[7],Mercury:[7],Venus:[7],Mars:[4,7,8],Jupiter:[5,7,9],Saturn:[3,7,10]};
+const CHARA=[0,3,6,9],STHIRA=[1,4,7,10],DVI=[2,5,8,11];
+const PRISHTO=[0,1,3,8,9],SHIRSHO=[2,4,5,6,7,10]; // Meena (11) rises both ways
+const BIPED=[2,5,6,10],WATERY=[3,9,10,11];
+const EXALT={Sun:0,Moon:1,Mars:9,Mercury:5,Jupiter:3,Venus:11,Saturn:6};
+const FRIENDS={Sun:{f:['Moon','Mars','Jupiter'],e:['Venus','Saturn']},Moon:{f:['Sun','Mercury'],e:[]},Mars:{f:['Sun','Moon','Jupiter'],e:['Mercury']},
+  Mercury:{f:['Sun','Venus'],e:['Moon']},Jupiter:{f:['Sun','Moon','Mars'],e:['Mercury','Venus']},Venus:{f:['Mercury','Saturn'],e:['Sun','Moon']},Saturn:{f:['Mercury','Venus'],e:['Sun','Moon','Mars']}};
+const DIG={Sun:10,Mars:10,Jupiter:1,Mercury:1,Moon:4,Venus:4,Saturn:7};
+const SIGN_DIR=['East','South','West','North'];
+const PL_DIR={Sun:'East',Venus:'South-east',Mars:'South',Saturn:'West',Moon:'North-west',Mercury:'North',Jupiter:'North-east'};
+const SP_CH=[['I','Hora — general principles'],['II','Gamanagamana — travel, enemy\'s arrival or retreat'],['III','Jaya-parajaya — success and defeat'],
+  ['IV','Shubhashubha — good and bad results, the sick'],['V','Pravasi — the absent person'],['VI','Nashta — lost or stolen property'],['VII','Mishraka — birth, marriage, rain, the subject of the query']];
+const ord=n=>n+(n===1?'st':n===2?'nd':n===3?'rd':'th');
+const hl=a=>a.map(ord).join(', ');
+const pn=p=>PL[p][1];
+const lst=a=>a.length?a.map(pn).join(', '):'none';
+function buildCtx(jd,lat,lon){
+  const c=EPH.chart(jd,lat,lon),L=sg(c.asc),pos={},h={},R={};
+  for(const p of PL_ALL){pos[p]=sg(c[p].lon);h[p]=cnt(L,pos[p]);R[p]=c[p].R}
+  const el=((EPH.lon('Moon',jd)-EPH.lon('Sun',jd))%360+360)%360,wax=el<180,full=el>=150&&el<=210;
+  const malCore=['Sun','Mars','Saturn'].concat(wax?[]:['Moon']);
+  const merMal=malCore.some(p=>p!=='Mercury'&&pos[p]===pos.Mercury);
+  const mal=p=>malCore.includes(p)||(p==='Mercury'&&merMal),ben=p=>G7.includes(p)&&!mal(p);
+  const aspS=(p,s)=>SP_ASP[p].includes(cnt(pos[p],s)); // aspect on sign s (not occupation)
+  const infS=(p,s)=>pos[p]===s||aspS(p,s);
+  const sOf=hn=>(L+hn-1)%12,inH=(hn)=>G7.filter(p=>h[p]===hn);
+  const navIdx=Math.floor((c.asc%30)/(10/3)),nav=Math.floor(c.asc/(10/3))%12,drek=Math.floor((c.asc%30)/10)+1;
+  const dignity=p=>{const s=pos[p];if(EXALT[p]===s)return 5;if((EXALT[p]+6)%12===s)return 0;if(LORDS[s]===p)return 4;const lo=LORDS[s];
+    return FRIENDS[p].f.includes(lo)?3:FRIENDS[p].e.includes(lo)?1:2};
+  const strength=p=>dignity(p)+([1,4,7,10].includes(h[p])?2:[2,5,8,11].includes(h[p])?1:0)+(DIG[p]===h[p]?1:0)+(R[p]?1:0)+(p==='Moon'?(full?2:wax?1:0):0);
+  const rank=G7.slice().sort((a,b)=>strength(b)-strength(a));
+  return{c,jd,L,pos,h,R,el,wax,full,mal,ben,aspS,infS,sOf,inH,navIdx,navNo:navIdx+1,nav,drek,varg:nav===L,dignity,strength,rank,
+    bens:G7.filter(ben),mals:G7.filter(mal),lagStrong:infS(LORDS[L],L)||infS('Mercury',L)||infS('Jupiter',L)};
+}
+const PL_ALL=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'];
+const signType=s=>CHARA.includes(s)?'movable (chara)':STHIRA.includes(s)?'fixed (sthira)':'dual (dvisvabhava)';
+const rising=s=>s===11?'rises both ways (ubhayodaya)':SHIRSHO.includes(s)?'shirshodaya':'prishtodaya';
+const footed=s=>BIPED.includes(s)?'biped':[0,1,4].includes(s)?'quadruped':s===8?'biped (1st half) / quadruped (2nd half)':'reptile/watery (keeta)';
+const navKind=x=>{const odd=x.L%2===0,seq=['Dhatu (mineral)','Mula (vegetable)','Jiva (animal)'],i=x.navIdx%3;return odd?seq[i]:seq[2-i]};
+function nextRetro(p,jd){if(p==='Sun'||p==='Moon')return null;let prev=EPH.speed(p,jd);for(let d=1;d<=800;d++){const s=EPH.speed(p,jd+d);if(prev>0&&s<0)return jd+d;prev=s}return null}
+const jdToIso=jd=>new Date((jd-2440587.5)*864e5+5.5*3600e3).toISOString().slice(0,10);
+const R_=(st,out)=>({st,out});
+// Rules: id, ch (1..7), t = short title, r = rule (paraphrase), e = evaluator(ctx) -> {st, out}
+const SP_RULES=[
+{id:'I.1',ch:1,t:'Invocation',r:'Prithuyashas, son of Varahamihira, bows to the Sun and composes this concise work on Prashna (horary astrology) for the benefit of others.',e:null},
+{id:'I.2',ch:1,t:'The four kendras in a query',r:'Judge change or fall from position from the Lagna, gain and happiness from the 4th, absence from home from the 10th, and return from the 7th. A traveller returns when a planet enters the 4th house.',
+ e:x=>{const lines=[],asp=hn=>{const s=x.sOf(hn),lo=LORDS[s];return{good:x.infS(lo,s)||x.bens.some(p=>x.infS(p,s)),bad:x.mals.some(p=>x.infS(p,s))}};
+  const k1=asp(1),k4=asp(4),k10=asp(10),k7=asp(7);
+  lines.push(`Lagna (${RASHI[x.L]}, ${signType(x.L)}): ${CHARA.includes(x.L)?(k1.good&&!k1.bad?'change/fall from position indicated':'no fall indicated'):STHIRA.includes(x.L)?(k1.bad?'position under strain (malefic influence)':'no fall — position holds'):'mixed'}`);
+  lines.push(`4th: ${k4.good?'lord/benefic influence — gains in home and happiness':'no lord/benefic influence — decline'}${k4.bad?' (malefic influence too)':''}`);
+  lines.push(`10th: ${CHARA.includes(x.sOf(10))&&k10.bad?'movable and under malefic influence — absence from home':'absence not indicated'}`);
+  lines.push(`7th: ${k7.good?'lord/benefic influence — return indicated':'return not indicated'}${k7.bad?' (malefic influence)':''}`);
+  const s4=x.sOf(4);let best=null;for(const p of G7){if(p==='Moon')continue;const sp=EPH.speed(p,x.jd);if(x.h[p]===3&&sp>0){const d=(30-x.c[p].lon%30)/sp;if(!best||d<best.d)best={p,d}}}
+  if(best)lines.push(`Timing: ${pn(best.p)} enters the 4th (${RASHI[s4]}) in about ${Math.round(best.d)} days (${jdToIso(x.jd+best.d)}).`);
+  return R_('info',lines)}},
+{id:'I.3',ch:1,t:'Prosperity or harm of each bhava',r:'A bhava occupied or aspected by its own lord or by benefics prospers; one occupied or aspected by malefics suffers. This applies to the query chart and the birth chart alike.',
+ e:x=>{const N=['Tanu (self)','Dhana (wealth)','Sahaja (siblings)','Bandhu (home, relatives)','Putra (children)','Ari (enemies)','Kalatra (spouse)','Ayu (longevity)','Bhagya (fortune)','Karma (work)','Labha (gains)','Vyaya (losses)'];
+  return R_('info',N.map((n,i)=>{const s=x.sOf(i+1),lo=LORDS[s],g=x.infS(lo,s)||x.bens.some(p=>x.infS(p,s)),b=x.mals.some(p=>p!==lo&&x.infS(p,s));
+   return `${i+1}. ${n}: ${g&&!b?'prospers':b&&!g?'suffers':g&&b?'mixed':'neutral'}`}))}},
+{id:'I.4',ch:1,t:'Success of an undertaking',r:'A benefic in the Lagna or a benefic\'s navamsa rising, with a shirshodaya Lagna or navamsa, gives success. A malefic in the Lagna or a malefic\'s navamsa rising, with a prishtodaya sign, gives failure. Mixed signs: success only after great difficulty.',
+ e:x=>{const nl=LORDS[x.nav],bIn=x.inH(1).some(x.ben),mIn=x.inH(1).some(x.mal),good=(bIn||x.ben(nl))&&(SHIRSHO.includes(x.L)||SHIRSHO.includes(x.nav)),bad=(mIn||x.mal(nl))&&(PRISHTO.includes(x.L)||PRISHTO.includes(x.nav));
+  const f=`Lagna ${RASHI[x.L]} (${rising(x.L)}), navamsa ${RASHI[x.nav]} (lord ${pn(nl)}, ${x.ben(nl)?'benefic':'malefic'}); in Lagna: ${lst(x.inH(1))}.`;
+  return good&&!bad?R_('yes',[`Success. ${f}`]):bad&&!good?R_('no',[`Failure indicated. ${f}`]):R_('part',[`Mixed — success after great difficulty. ${f}`])}},
+{id:'I.5',ch:1,t:'Return of a missing article',r:'A full Moon in the Lagna aspected by Jupiter or Venus, or a strong benefic in the 11th, shows the missing article is restored or the person returns safely.',
+ e:x=>{const a=x.h.Moon===1&&x.full&&(x.aspS('Jupiter',x.L)||x.aspS('Venus',x.L)),b11=x.inH(11).filter(p=>x.ben(p)&&x.dignity(p)>=2);
+  return a||b11.length?R_('yes',[a?'Full Moon in the Lagna aspected by Jupiter/Venus.':'',b11.length?`Strong benefic in the 11th: ${lst(b11)}.`:''].filter(Boolean)):R_('no',[`Moon in the ${ord(x.h.Moon)}${x.full?' (full)':''}; 11th holds ${lst(x.inH(11))}.`])}},
+{id:'I.6',ch:1,t:'Nature of the matter (aspecting planets)',r:'A planet in its own navamsa aspecting its own navamsa rising in the Lagna, 5th or 9th shows a mineral matter (dhatu); in another\'s navamsa, an animal one (jiva); in another\'s navamsa aspecting another\'s navamsa, a root or vegetable (mula).',
+ e:x=>{const own=p=>LORDS[Math.floor(x.c[p].lon/(10/3))%12]===p,asp=G7.filter(p=>[1,5,9].some(hn=>x.aspS(p,x.sOf(hn))));
+  return R_('judge',[`Rising navamsa ${RASHI[x.nav]}, owned by ${pn(LORDS[x.nav])}.`,`Planets aspecting the Lagna/5th/9th: ${asp.length?asp.map(p=>`${pn(p)} (${own(p)?'own navamsa':'another\'s navamsa'})`).join(', '):'none'}.`])}},
+{id:'I.7',ch:1,t:'Dhatu, Mula, Jiva of the rising navamsa',r:'In an odd sign the nine navamsas run mineral, vegetable, animal three times over; in an even sign the order is reversed. The rising navamsa shows the kind of matter.',
+ e:x=>R_('info',[`Lagna ${RASHI[x.L]} (${x.L%2===0?'odd':'even'} sign), navamsa no. ${x.navNo}: ${navKind(x)}.`])},
+{id:'II.1',ch:2,t:'Fixed Lagna',r:'Vrishabha, Simha, Vrischika or Kumbha rising: gain of a position or place; no travel or return, no death or loss of property, no cure of disease, no defeat.',
+ e:x=>STHIRA.includes(x.L)?R_('yes',[`Lagna ${RASHI[x.L]} is fixed.`]):R_('no',[`Lagna ${RASHI[x.L]} is ${signType(x.L)}.`])},
+{id:'II.2',ch:2,t:'Movable and dual Lagna; aspects on Lagna and Moon',r:'A movable Lagna gives the reverse of II.1; a dual Lagna mixed results (first half like fixed, second half like movable). Benefic aspect on the Lagna or Moon gives success; malefic aspect, failure.',
+ e:x=>{const t=CHARA.includes(x.L)?'Movable Lagna: the reverse of II.1 — movement, change, possible loss.':DVI.includes(x.L)?`Dual Lagna (${x.c.asc%30<15?'first half — results like a fixed sign':'second half — results like a movable sign'}).`:'Fixed Lagna: see II.1.';
+  const bA=x.bens.filter(p=>x.aspS(p,x.L)||x.aspS(p,x.pos.Moon)),mA=x.mals.filter(p=>x.aspS(p,x.L)||x.aspS(p,x.pos.Moon));
+  return R_(bA.length&&!mA.length?'yes':mA.length&&!bA.length?'no':'part',[t,`Aspects on Lagna/Moon — benefics: ${lst(bA)}; malefics: ${lst(mA)}.`])}},
+{id:'II.3',ch:2,t:'Malefics in the 5th, 6th or 4th',r:'Malefics in the 5th and 6th: the enemy turns back midway. Malefics in the 4th: the enemy, though close, is defeated and returns.',
+ e:x=>{const m56=x.mals.filter(p=>[5,6].includes(x.h[p])),m4=x.mals.filter(p=>x.h[p]===4),o=[];
+  if(m56.length)o.push(`Malefics in the 5th/6th (${lst(m56)}): the enemy turns back midway.`);if(m4.length)o.push(`Malefics in the 4th (${lst(m4)}): the enemy is defeated and returns.`);
+  return o.length?R_('yes',o):R_('no',['No malefics in the 4th, 5th or 6th.'])}},
+{id:'II.4',ch:2,t:'Sign of the 4th house',r:'Meena, Vrischika, Kumbha or Karka as the 4th house: the enemy is defeated and retreats (with his cavalry).',
+ e:x=>[11,7,10,3].includes(x.sOf(4))?R_('yes',[`4th house is ${RASHI[x.sOf(4)]}.`]):R_('no',[`4th house is ${RASHI[x.sOf(4)]}.`])},
+{id:'II.5',ch:2,t:'Setting out on an undertaking',r:'A movable Lagna occupied by a benefic brings success to one setting out; by a malefic, harm. A fixed Lagna occupied by a malefic is still favourable.',
+ e:x=>{const b=x.inH(1).filter(x.ben),m=x.inH(1).filter(x.mal);
+  if(CHARA.includes(x.L)){if(b.length&&!m.length)return R_('yes',[`Movable Lagna with benefic ${lst(b)}: success.`]);if(m.length)return R_('no',[`Movable Lagna with malefic ${lst(m)}: untoward.`])}
+  if(STHIRA.includes(x.L)&&m.length)return R_('yes',[`Fixed Lagna with malefic ${lst(m)}: still favourable.`]);
+  return R_('no',[`Lagna ${RASHI[x.L]} (${signType(x.L)}) holds ${lst(x.inH(1))}.`])}},
+{id:'II.6',ch:2,t:'Lagna and Moon: will the enemy come?',r:'Lagna movable and Moon in a fixed sign: the enemy will not come. Lagna fixed and Moon in a movable sign: he will come.',
+ e:x=>{const m=x.pos.Moon;if(CHARA.includes(x.L)&&STHIRA.includes(m))return R_('yes',['Lagna movable, Moon fixed: the enemy will not come.']);
+  if(STHIRA.includes(x.L)&&CHARA.includes(m))return R_('yes',['Lagna fixed, Moon movable: the enemy will come.']);
+  return R_('no',[`Lagna ${signType(x.L)}, Moon ${signType(m)}.`])}},
+{id:'II.7',ch:2,t:'Fixed Lagna, Moon in a dual sign',r:'Lagna fixed and Moon in a dual sign: the enemy, though he has advanced far, returns.',
+ e:x=>STHIRA.includes(x.L)&&DVI.includes(x.pos.Moon)?R_('yes',['Enemy returns after advancing far.']):R_('no',[`Lagna ${signType(x.L)}, Moon ${signType(x.pos.Moon)}.`])},
+{id:'II.8',ch:2,t:'Dual and movable combinations',r:'Moon in a movable sign with a dual Lagna: the enemy returns after coming half way. Lagna movable and Moon dual, both under malefic aspect: an encounter, then defeat.',
+ e:x=>{const m=x.pos.Moon;if(DVI.includes(x.L)&&CHARA.includes(m))return R_('yes',['Enemy returns after half the way.']);
+  if(CHARA.includes(x.L)&&DVI.includes(m)){const a=x.mals.some(p=>x.aspS(p,x.L))&&x.mals.some(p=>x.aspS(p,m));return a?R_('yes',['Encounter and defeat (Lagna and Moon both under malefic aspect).']):R_('part',['Lagna movable and Moon dual, but not both under malefic aspect.'])}
+  return R_('no',[`Lagna ${signType(x.L)}, Moon ${signType(m)}.`])}},
+{id:'II.9',ch:2,t:'Quick march',r:'A movable Lagna occupied by the Sun, Saturn, Mercury or Venus: a quick march (departure). If that planet (other than the Sun) is retrograde, there is no departure.',
+ e:x=>{if(!CHARA.includes(x.L))return R_('no',['Lagna not movable.']);const ps=x.inH(1).filter(p=>['Sun','Saturn','Mercury','Venus'].includes(p));
+  if(!ps.length)return R_('no',['None of Sun, Saturn, Mercury, Venus in the Lagna.']);const r=ps.filter(p=>p!=='Sun'&&x.R[p]);
+  return r.length?R_('part',[`${lst(r)} retrograde: no departure.`]):R_('yes',[`${lst(ps)} in a movable Lagna: quick departure.`])}},
+{id:'II.10',ch:2,t:'Fixed Lagna aspected by Jupiter and Saturn',r:'A fixed Lagna aspected by Jupiter and Saturn: predict neither departure nor arrival. In that yoga, malefics in the 3rd, 5th and 6th bring conflict; a malefic in the 4th makes the enemy retreat.',
+ e:x=>{if(!(STHIRA.includes(x.L)&&x.aspS('Jupiter',x.L)&&x.aspS('Saturn',x.L)))return R_('no',['Fixed Lagna aspected by both Jupiter and Saturn — not present.']);
+  const o=['Neither departure nor arrival to be predicted.'],m=x.mals.filter(p=>[3,5,6].includes(x.h[p])),m4=x.mals.filter(p=>x.h[p]===4);
+  if(m.length)o.push(`Malefics in the 3rd/5th/6th (${lst(m)}): conflict.`);if(m4.length)o.push(`Malefic in the 4th (${lst(m4)}): the enemy retreats.`);return R_('yes',o)}},
+{id:'II.11',ch:2,t:'Planets in the 4th house',r:'Sun and Moon in the 4th: the enemy army will not arrive. Mercury, Jupiter and Venus in the 4th: it will arrive very soon.',
+ e:x=>{const p4=x.inH(4);if(p4.includes('Sun')&&p4.includes('Moon'))return R_('yes',['Sun and Moon in the 4th: the army will not arrive.']);
+  const b=p4.filter(p=>['Mercury','Jupiter','Venus'].includes(p));if(b.length)return R_(b.length===3?'yes':'part',[`${lst(b)} in the 4th: the army arrives soon${b.length<3?' (the sloka names all three)':''}.`]);
+  return R_('no',[`4th holds ${lst(p4)}.`])}},
+{id:'II.12',ch:2,t:'Mesha, Dhanu, Simha, Vrishabha',r:'Mesha, Dhanu, Simha or Vrishabha rising, or as the 4th house, occupied or not: the enemy retreats.',
+ e:x=>{const S=[0,8,4,1];return S.includes(x.L)||S.includes(x.sOf(4))?R_('yes',[`${S.includes(x.L)?'Lagna':'4th house'} is ${RASHI[S.includes(x.L)?x.L:x.sOf(4)]}: the enemy retreats.`]):R_('no',[`Lagna ${RASHI[x.L]}, 4th ${RASHI[x.sOf(4)]}.`])}},
+{id:'II.13',ch:2,t:'Saturn, Jupiter or Sun in the Lagna',r:'Saturn or Jupiter in a fixed Lagna: the enemy, though set out, stays where he is. The Sun or Jupiter in a movable Lagna: his arrival is declared.',
+ e:x=>{const p1=x.inH(1);if(STHIRA.includes(x.L)&&p1.some(p=>['Saturn','Jupiter'].includes(p)))return R_('yes',['Enemy halts where he is.']);
+  if(CHARA.includes(x.L)&&p1.some(p=>['Sun','Jupiter'].includes(p)))return R_('yes',['Enemy\'s arrival declared.']);return R_('no',[`Lagna ${signType(x.L)} holds ${lst(p1)}.`])}},
+{id:'II.14',ch:2,t:'Time of return: strongest planet',r:'Count the houses from the Lagna to the strongest planet: the person who went out returns within that many months.',
+ e:x=>{const p=x.rank[0],n=x.h[p],nv=Math.floor(x.c[p].lon/(10/3))%12,mult=CHARA.includes(nv)?1:STHIRA.includes(nv)?2:3;
+  return R_('time',[`Strongest planet (approximate): ${pn(p)}, ${ord(n)} from the Lagna → ${n} months.`,`With II.15 (navamsa ${RASHI[nv]}, ${signType(nv)}): ${n*mult} months.`])}},
+{id:'II.15',ch:2,t:'Time of return: navamsa multiplier',r:'Use the II.14 count as it is if the strongest planet is in a movable navamsa; double it for a fixed navamsa and treble it for a dual one.',
+ e:x=>{const p=x.rank[0],nv=Math.floor(x.c[p].lon/(10/3))%12;return R_('time',[`${pn(p)} in ${RASHI[nv]} navamsa (${signType(nv)}) → ×${CHARA.includes(nv)?1:STHIRA.includes(nv)?2:3}.`])}},
+{id:'II.16',ch:2,t:'Return when the 7th lord turns retrograde',r:'Other teachers hold that the person who marched out returns when the lord of the 7th from the Prashna Lagna begins to retrograde.',
+ e:x=>{const lo=LORDS[x.sOf(7)];if(lo==='Sun'||lo==='Moon')return R_('info',[`7th lord is ${pn(lo)}, which never retrogrades — rule not applicable.`]);
+  if(x.R[lo])return R_('time',[`7th lord ${pn(lo)} is already retrograde.`]);const j=nextRetro(lo,x.jd);
+  return R_('time',[j?`7th lord ${pn(lo)} next turns retrograde on about ${jdToIso(j)}.`:`7th lord ${pn(lo)}: no station found within 800 days.`])}},
+{id:'II.17',ch:2,t:'Enemy arrives in days',r:'The enemy arrives within as many days as the Moon\'s sign is counted from the Lagna, provided no planet stands between the Lagna and the Moon.',
+ e:x=>{const n=x.h.Moon,between=G7.filter(p=>p!=='Moon'&&x.h[p]>1&&x.h[p]<n);
+  return between.length?R_('no',[`Planets between the Lagna and the Moon (${lst(between)}) — rule does not apply.`]):R_('time',[`Moon is ${ord(n)} from the Lagna with no planet between → within ${n} days.`])}},
+{id:'III.1',ch:3,t:'Defender\'s victory',r:'Benefics in the 10th, 1st and 7th: the defender of a town attacked from outside wins. Mars and Saturn in the 9th: complete defeat. Mercury, Jupiter and Venus in the 9th: splendid victory.',
+ e:x=>{const o=[],b=x.bens.filter(p=>[1,7,10].includes(x.h[p])),n9=x.inH(9);if(b.length)o.push(`Benefics in the 1st/7th/10th (${lst(b)}): defender wins.`);
+  if(n9.includes('Mars')&&n9.includes('Saturn'))o.push('Mars and Saturn in the 9th: complete defeat.');const g=n9.filter(p=>['Mercury','Jupiter','Venus'].includes(p));if(g.length)o.push(`${lst(g)} in the 9th: splendid victory.`);
+  return o.length?R_('yes',o):R_('no',['None of these placements.'])}},
+{id:'III.2',ch:3,t:'Defenders (3rd–8th) and attackers (9th–2nd)',r:'The six houses from the 3rd belong to the town (defenders), the six from the 9th to the besiegers. Benefics in a group favour that side. All malefics in the 12th, 10th and 11th bode ill for the town and favour the besiegers.',
+ e:x=>{const d=x.bens.filter(p=>x.h[p]>=3&&x.h[p]<=8),a=x.bens.filter(p=>x.h[p]>=9||x.h[p]<=2),allM=x.mals.every(p=>[10,11,12].includes(x.h[p]));
+  return R_('info',[`Benefics with defenders (3rd–8th): ${lst(d)}.`,`Benefics with attackers (9th–2nd): ${lst(a)}.`,allM?'All malefics in the 10th–12th: harm to the town, success to the besiegers.':`Malefics: ${x.mals.map(p=>`${pn(p)} ${ord(x.h[p])}`).join(', ')}.`,
+   d.length>a.length?'Balance favours the defenders.':a.length>d.length?'Balance favours the attackers.':'Evenly balanced.'])}},
+{id:'III.3',ch:3,t:'Treaty of peace',r:'Benefics in the 1st, 12th and 11th, in biped signs: a treaty of peace soon. Malefics in dual signs: the war goes on.',
+ e:x=>{const b=x.bens.filter(p=>[1,11,12].includes(x.h[p])&&BIPED.includes(x.pos[p])),m=x.mals.filter(p=>DVI.includes(x.pos[p])),o=[];
+  if(b.length)o.push(`Benefics in the 1st/11th/12th in biped signs (${lst(b)}): peace soon.`);if(m.length)o.push(`Malefics in dual signs (${lst(m)}): war continues.`);
+  return R_(b.length&&!m.length?'yes':m.length&&!b.length?'no':o.length?'part':'no',o.length?o:['Neither condition present.'])}},
+{id:'III.4',ch:3,t:'Peace or war from the kendras',r:'Benefics in kendras that are biped signs, aspected by benefics: peace. Malefics in kendras aspected by malefics: the war goes on.',
+ e:x=>{const K=[1,4,7,10],b=x.bens.filter(p=>K.includes(x.h[p])&&BIPED.includes(x.pos[p])&&x.bens.some(q=>q!==p&&x.aspS(q,x.pos[p]))),
+  m=x.mals.filter(p=>K.includes(x.h[p])&&x.mals.some(q=>q!==p&&x.aspS(q,x.pos[p])));
+  return b.length&&!m.length?R_('yes',[`Peace (${lst(b)}).`]):m.length&&!b.length?R_('no',[`War continues (${lst(m)}).`]):b.length?R_('part',['Both conditions present.']):R_('no',['Neither condition present.'])}},
+{id:'III.5',ch:3,t:'Army and traveller return soon',r:'Jupiter and Venus, singly or together, in the 2nd or 3rd: the army returns very soon, and so does a traveller abroad.',
+ e:x=>{const p=['Jupiter','Venus'].filter(q=>[2,3].includes(x.h[q]));return p.length?R_('yes',[`${lst(p)} in the 2nd/3rd.`]):R_('no',[`Jupiter ${ord(x.h.Jupiter)}, Venus ${ord(x.h.Venus)}.`])}},
+{id:'IV.1',ch:4,t:'Wishes fulfilled',r:'Benefics in the kendras and trikonas, and malefics outside the kendras and the 8th: all cherished objects are fulfilled. Otherwise the reverse.',
+ e:x=>{const b=x.bens.filter(p=>[1,4,7,10,5,9].includes(x.h[p])),bk=x.bens.some(p=>[1,4,7,10].includes(x.h[p])),bt=x.bens.some(p=>[1,5,9].includes(x.h[p])),m=x.mals.filter(p=>[1,4,7,10,8].includes(x.h[p]));
+  return bk&&bt&&!m.length?R_('yes',[`Benefics in kendra/trikona: ${lst(b)}; no malefic in kendra or the 8th.`]):R_('no',[`Benefics in kendra/trikona: ${lst(b)}; malefics in kendra/8th: ${lst(m)}.`])}},
+{id:'IV.2',ch:4,t:'Advancement of the object',r:'Benefics in the 3rd, 5th, 11th and 7th advance the object desired; malefics there do not. A biped Lagna (Tula, Kanya, Mithuna, Kumbha) holding benefics also indicates good.',
+ e:x=>{const H=[3,5,7,11],b=x.bens.filter(p=>H.includes(x.h[p])),m=x.mals.filter(p=>H.includes(x.h[p])),bl=BIPED.includes(x.L)&&x.inH(1).some(x.ben);
+  return R_(b.length&&!m.length||bl?'yes':m.length&&!b.length?'no':b.length?'part':'no',[`Benefics in 3/5/7/11: ${lst(b)}; malefics there: ${lst(m)}.`,bl?`Biped Lagna ${RASHI[x.L]} with benefics: good.`:''].filter(Boolean))}},
+{id:'IV.3',ch:4,t:'Position, honour and wealth',r:'Benefics in the 10th and 7th confer an appointment; in the 2nd, 5th or 1st, honour and wealth. Malefics in the 12th and 11th are not good. The Moon in the Lagna does no good; in the 10th she is auspicious.',
+ e:x=>{const o=[],b107=x.bens.filter(p=>[7,10].includes(x.h[p])),b=x.bens.filter(p=>[1,2,5].includes(x.h[p])),m=x.mals.filter(p=>[11,12].includes(x.h[p]));
+  if(b107.length)o.push(`Benefics in the 7th/10th (${lst(b107)}): appointment or position.`);if(b.length)o.push(`Benefics in the 1st/2nd/5th (${lst(b)}): honour and wealth.`);
+  if(m.length)o.push(`Malefics in the 11th/12th (${lst(m)}): not favourable.`);if(x.h.Moon===1)o.push('Moon in the Lagna: no good.');if(x.h.Moon===10)o.push('Moon in the 10th: auspicious.');
+  return R_(o.length?((b107.length||b.length||x.h.Moon===10)?(m.length||x.h.Moon===1?'part':'yes'):'no'):'no',o.length?o:['None of these placements.'])}},
+{id:'IV.4',ch:4,t:'Gain through a woman; business',r:'The Moon in the 2nd, 7th, 10th, 11th, 6th or 3rd aspected by Jupiter: happiness and gain through a woman. Malefics in the 1st, 3rd, 9th, 5th or 8th: failure in business, loss, fear; benefics there give good.',
+ e:x=>{const o=[],mo=[2,3,6,7,10,11].includes(x.h.Moon)&&x.aspS('Jupiter',x.pos.Moon),H=[1,3,5,8,9],m=x.mals.filter(p=>H.includes(x.h[p])),b=x.bens.filter(p=>H.includes(x.h[p]));
+  if(mo)o.push('Moon so placed and aspected by Jupiter: gain through a woman.');if(m.length)o.push(`Malefics in 1/3/5/8/9 (${lst(m)}): business failure, loss, anxiety.`);if(b.length)o.push(`Benefics in 1/3/5/8/9 (${lst(b)}): good.`);
+  return R_(mo||b.length&&!m.length?'yes':m.length&&!b.length?'no':o.length?'part':'no',o.length?o:['None of these placements.'])}},
+{id:'IV.5',ch:4,t:'Recovery of the sick',r:'Benefics in the Lagna, 7th, 8th and 5th aspected by benefics, with the Moon in the 3rd, 6th, 10th or 11th: the sick person recovers.',
+ e:x=>{const b=x.bens.filter(p=>[1,5,7,8].includes(x.h[p])&&x.bens.some(q=>q!==p&&x.aspS(q,x.pos[p]))),mo=[3,6,10,11].includes(x.h.Moon);
+  return b.length&&mo?R_('yes',[`Benefics ${lst(b)} so placed and aspected; Moon in the ${ord(x.h.Moon)}.`]):R_(b.length||mo?'part':'no',[`Aspected benefics in 1/5/7/8: ${lst(b)}; Moon in the ${ord(x.h.Moon)}${mo?' (upachaya)':''}.`])}},
+{id:'V.1',ch:5,t:'Early return; missing article',r:'All planets in the 5th, 2nd and 3rd: early return of one gone far. Benefics (Mercury, Jupiter, Venus, waxing Moon) there: a missing article is recovered or a person thought lost returns. Jupiter or Venus in any of them: very quick return.',
+ e:x=>{const H=[2,3,5],all=G7.every(p=>H.includes(x.h[p])),b=x.bens.filter(p=>H.includes(x.h[p])),jv=['Jupiter','Venus'].filter(p=>H.includes(x.h[p])),o=[];
+  if(all)o.push('All planets in the 2nd/3rd/5th: early return.');if(b.length)o.push(`Benefics in 2/3/5 (${lst(b)}): recovery or return.`);if(jv.length)o.push(`${lst(jv)} there: very quick return.`);
+  return o.length?R_('yes',o):R_('no',['No planets of note in the 2nd, 3rd or 5th.'])}},
+{id:'V.2',ch:5,t:'Return soon',r:'Any planet in the 7th or 6th with Jupiter in a kendra: the person abroad returns soon. Mercury and Venus in trikonas: quick return.',
+ e:x=>{const o=[],a=G7.some(p=>[6,7].includes(x.h[p]))&&[1,4,7,10].includes(x.h.Jupiter),t=['Mercury','Venus'].every(p=>[1,5,9].includes(x.h[p]));
+  if(a)o.push('Planet in the 6th/7th and Jupiter in a kendra: returns soon.');if(t)o.push('Mercury and Venus in trikonas: quick return.');return o.length?R_('yes',o):R_('no',[`Jupiter ${ord(x.h.Jupiter)}; Mercury ${ord(x.h.Mercury)}, Venus ${ord(x.h.Venus)}.`])}},
+{id:'V.3',ch:5,t:'Safe return',r:'The Moon in the 8th with no malefic in the kendras: the absentee returns safely; with benefics in the kendras, he returns with gain.',
+ e:x=>{if(x.h.Moon!==8)return R_('no',[`Moon is in the ${ord(x.h.Moon)}.`]);const K=[1,4,7,10];if(x.mals.some(p=>K.includes(x.h[p])))return R_('no',['Moon in the 8th, but malefics in the kendras.']);
+  return R_('yes',[x.bens.some(p=>K.includes(x.h[p]))?'Safe return with gain.':'Safe return.'])}},
+{id:'V.4',ch:5,t:'Danger to the absentee',r:'A prishtodaya Lagna aspected by a malefic: assault and confinement. Malefics in the 3rd unaspected by benefics: he has moved on to another country; in the 6th, he is lost or dead; in the kendras, he has been misled by thieves.',
+ e:x=>{const o=[],un=hn=>x.mals.filter(p=>x.h[p]===hn&&!x.bens.some(q=>x.aspS(q,x.pos[p])));
+  if(PRISHTO.includes(x.L)&&x.mals.some(p=>x.aspS(p,x.L)))o.push('Prishtodaya Lagna aspected by a malefic: assault and confinement.');
+  const m3=un(3),m6=un(6),mk=x.mals.filter(p=>[1,4,7,10].includes(x.h[p]));if(m3.length)o.push(`Unaspected malefic in the 3rd (${lst(m3)}): moved on to another country.`);
+  if(m6.length)o.push(`Unaspected malefic in the 6th (${lst(m6)}): lost or dead.`);if(mk.length)o.push(`Malefics in kendras (${lst(mk)}): misled by thieves.`);
+  return o.length?R_('yes',o):R_('no',['None of these dangers indicated.'])}},
+{id:'V.5',ch:5,t:'Traveller returns in days',r:'Count from the Lagna to the first sign holding a planet. If the planet is direct, the traveller returns in that number × 12 days; if retrograde, in that number of days.',
+ e:x=>{for(let n=1;n<=12;n++){const ps=x.inH(n);if(ps.length){const d=ps.find(p=>!x.R[p]),p=d||ps[0],days=d?n*12:n;
+  return R_('time',[`First occupied sign: ${ord(n)} (${lst(ps)}); ${pn(p)} is ${d?'direct':'retrograde'} → ${days} days (about ${jdToIso(x.jd+days)}).`])}}return R_('no',['No planet found.'])}},
+{id:'VI.1',ch:6,t:'Thief from one\'s own people',r:'A fixed sign rising, a fixed navamsa rising or a vargottama navamsa: the property was taken by someone of the querist\'s own side, and is still there.',
+ e:x=>STHIRA.includes(x.L)||STHIRA.includes(x.nav)||x.varg?R_('yes',[`${STHIRA.includes(x.L)?'Fixed Lagna. ':''}${STHIRA.includes(x.nav)?'Fixed navamsa. ':''}${x.varg?'Vargottama.':''}`]):R_('no',[`Lagna ${RASHI[x.L]}, navamsa ${RASHI[x.nav]} — neither fixed nor vargottama.`])},
+{id:'VI.2',ch:6,t:'Where in the house',r:'First drekkana rising: the article is near the gate; middle drekkana: in the middle of the house; last drekkana: at the back of the house.',
+ e:x=>R_('info',[`Drekkana ${x.drek} rising: ${['near the gate','in the middle of the house','at the back of the house / backyard'][x.drek-1]}.`])},
+{id:'VI.3',ch:6,t:'Quick recovery',r:'A full Moon in the Lagna; or a shirshodaya Lagna occupied and aspected by benefics; or a strong benefic in the 11th: the stolen property is soon recovered.',
+ e:x=>{const o=[];if(x.h.Moon===1&&x.full)o.push('Full Moon in the Lagna.');if(SHIRSHO.includes(x.L)&&x.inH(1).some(x.ben)&&x.bens.some(p=>x.aspS(p,x.L)))o.push('Shirshodaya Lagna occupied and aspected by benefics.');
+  const b11=x.inH(11).filter(p=>x.ben(p)&&x.dignity(p)>=2);if(b11.length)o.push(`Strong benefic in the 11th (${lst(b11)}).`);return o.length?R_('yes',o):R_('no',['None of the recovery conditions present.'])}},
+{id:'VI.4',ch:6,t:'Direction and distance',r:'Direction from planets in the kendras, or, if none, from the Lagna sign. Distance in yojanas: how far the rising navamsa is from the first (or middle) navamsa of the Lagna.',
+ e:x=>{const k=G7.filter(p=>[1,4,7,10].includes(x.h[p])).sort((a,b)=>x.strength(b)-x.strength(a));
+  return R_('judge',[k.length?`Planets in kendras: ${k.map(p=>`${pn(p)} (${PL_DIR[p]})`).join(', ')}; strongest: ${pn(k[0])} → ${PL_DIR[k[0]]}.`:`No planet in kendras; Lagna ${RASHI[x.L]} → ${SIGN_DIR[x.L%4]}.`,
+   `Rising navamsa no. ${x.navNo}: ${x.navNo-1} yojanas from the first navamsa, or ${Math.abs(x.navNo-5)} from the middle (5th).`])}},
+{id:'VI.5',ch:6,t:'Substance, thief, time and place',r:'The kind of substance from the rising navamsa; the thief\'s description from the rising drekkana; time, direction and place from the rising sign; the thief\'s age and caste from the Lagna lord.',
+ e:x=>R_('judge',[`Substance (navamsa): ${navKind(x)}.`,`Thief's description: drekkana ${x.drek}, lord ${pn(LORDS[(x.L+(x.drek-1)*4)%12])}.`,`Direction (Lagna sign ${RASHI[x.L]}): ${SIGN_DIR[x.L%4]}.`,`Age and standing: from Lagna lord ${pn(LORDS[x.L])}.`])},
+{id:'VII.1',ch:7,t:'Son or daughter; bride',r:'Saturn in an odd house (3rd, 5th, 7th, 9th, 11th) from the Lagna: a son; otherwise a daughter. For a marriage query, Saturn in an even house: the bride is obtained; otherwise not.',
+ e:x=>{const odd=[3,5,7,9,11].includes(x.h.Saturn);return R_('info',[`Saturn in the ${ord(x.h.Saturn)}: ${odd?'birth of a son; marriage query — bride not obtained':'birth of a daughter; marriage query — '+(x.h.Saturn%2===0?'bride obtained':'bride not obtained')}.`])}},
+{id:'VII.2',ch:7,t:'Marriage will take place',r:'The Moon in the 3rd, 5th, 7th, 11th or 6th aspected by Jupiter, the Sun and Mercury; or benefics in the trikonas and kendras: the marriage comes to pass.',
+ e:x=>{const mo=[3,5,6,7,11].includes(x.h.Moon),a=['Jupiter','Sun','Mercury'].filter(p=>x.aspS(p,x.pos.Moon)),bk=x.bens.filter(p=>[1,4,7,10].includes(x.h[p])),bt=x.bens.filter(p=>[1,5,9].includes(x.h[p])),b=bk.length&&bt.length?[...new Set([...bk,...bt])]:[];
+  if(mo&&a.length===3)return R_('yes',['Moon so placed and aspected by Jupiter, Sun and Mercury.']);if(b.length)return R_('yes',[`Benefics in kendras/trikonas: ${lst(b)}.`]);
+  return R_(mo&&a.length?'part':'no',[`Moon in the ${ord(x.h.Moon)}; aspected by ${lst(a)}.`])}},
+{id:'VII.3',ch:7,t:'Rain (in the rainy season)',r:'Venus 7th from the Moon and Saturn 7th from the Sun; or Venus and Saturn in the 4th and 8th, or 2nd and 3rd, from the Lagna: rain, if it is the rainy season.',
+ e:x=>{const a=cnt(x.pos.Moon,x.pos.Venus)===7&&cnt(x.pos.Sun,x.pos.Saturn)===7,b=x.h.Venus===4&&x.h.Saturn===8,c=x.h.Venus===2&&x.h.Saturn===3;
+  return a||b||c?R_('yes',[a?'Venus 7th from the Moon, Saturn 7th from the Sun.':b?'Venus 4th, Saturn 8th.':'Venus 2nd, Saturn 3rd.']):R_('no',[`Venus ${ord(x.h.Venus)}, Saturn ${ord(x.h.Saturn)} from the Lagna.`])}},
+{id:'VII.4',ch:7,t:'Rain from watery signs',r:'Benefics in the 3rd, 2nd, 1st, 4th, 7th and 10th that are watery signs, in the bright fortnight: rain. Also when the Moon is in a watery Lagna.',
+ e:x=>{const b=x.bens.filter(p=>[1,2,3,4,7,10].includes(x.h[p])&&WATERY.includes(x.pos[p])),mo=x.h.Moon===1&&WATERY.includes(x.L);
+  return (b.length&&x.wax)||mo?R_('yes',[b.length&&x.wax?`Benefics in watery signs (${lst(b)}), bright fortnight.`:'',mo?'Moon in a watery Lagna.':''].filter(Boolean)):R_('no',[`Benefics in watery signs in those houses: ${lst(b)}; ${x.wax?'bright':'dark'} fortnight.`])}},
+{id:'VII.5',ch:7,t:'Sex of the child; pregnancy',r:'A masculine rising varga, a strong Lagna (occupied or aspected by its lord, Mercury or Jupiter) and aspect by male planets: a boy. A feminine varga aspected by female planets: a girl. Mercury in the Lagna: the woman is pregnant.',
+ e:x=>{const mS=x.L%2===0,mN=x.nav%2===0,male=['Sun','Mars','Jupiter'].filter(p=>x.infS(p,x.L)),fem=['Moon','Venus'].filter(p=>x.infS(p,x.L)),o=[];
+  o.push(`Lagna ${RASHI[x.L]} (${mS?'male':'female'}), navamsa ${RASHI[x.nav]} (${mN?'male':'female'}); Lagna ${x.lagStrong?'strong':'not strong'}.`);
+  o.push(`Influencing the Lagna — male planets: ${lst(male)}; female: ${lst(fem)}.`);
+  if(mN&&x.lagStrong&&male.length)o.push('Indication: a boy.');else if(!mN&&fem.length)o.push('Indication: a girl.');if(x.h.Mercury===1)o.push('Mercury in the Lagna: pregnancy indicated.');return R_('judge',o)}},
+{id:'VII.6',ch:7,t:'Who is enquired about',r:'The Lagna occupied or aspected by the young Moon or Mercury: a girl (or youth); by Saturn, an old person; by the Sun or Jupiter, a woman recently delivered (middle years); by Mars or Venus, a robust person. The same applies to men.',
+ e:x=>{const d={Moon:'young person (young Moon)',Mercury:'young person',Saturn:'old person',Sun:'person in middle years / recently delivered',Jupiter:'person in middle years / recently delivered',Mars:'robust person',Venus:'robust person'};
+  const ps=G7.filter(p=>x.infS(p,x.L)&&(p!=='Moon'||x.wax));return R_('judge',ps.length?ps.map(p=>`${pn(p)}: ${d[p]}.`):['No planet occupies or aspects the Lagna.'])}},
+{id:'VII.7',ch:7,t:'Subject of the query: house of the strongest planet',r:'A strong planet in the Lagna: the query concerns someone close (or one\'s own body); in the 3rd, brothers; 4th, mother or sister; 5th, children; 6th, an enemy; 7th, the wife; 9th, a religious person; 10th, the preceptor.',
+ e:x=>{const M={1:'oneself or someone very close',3:'brothers',4:'mother or sister',5:'children',6:'an enemy',7:'the wife',9:'a religious or virtuous person',10:'the preceptor'};
+  const c=x.rank.filter(p=>M[x.h[p]]);return R_('judge',c.length?[`Strongest planet in a significant house: ${pn(c[0])} in the ${ord(x.h[c[0]])} → ${M[x.h[c[0]]]}.`]:['No strong planet in the 1st, 3rd–7th, 9th or 10th.'])}},
+{id:'VII.8',ch:7,t:'Self, friend or enemy',r:'If the planet in the Lagna is the lord of the rising navamsa and strong, the query is about the querist himself; if a friend of that lord, about a friend; if an enemy, about an enemy.',
+ e:x=>{const nl=LORDS[x.nav],p1=x.inH(1).sort((a,b)=>x.strength(b)-x.strength(a));if(!p1.length)return R_('no',['No planet in the Lagna.']);const p=p1[0];
+  const rel=p===nl?'the querist himself':FRIENDS[nl].f.includes(p)?'a friend':FRIENDS[nl].e.includes(p)?'an enemy':'someone neutral';return R_('judge',[`${pn(p)} in the Lagna; navamsa lord ${pn(nl)} → about ${rel}.`])}},
+{id:'VII.9',ch:7,t:'Query about one gone abroad',r:'A movable Lagna with a movable navamsa past the middle (6th–9th): the query is about someone abroad (or a wish to travel). If the planet that has just left the 7th is direct, the traveller returns; if retrograde, he does not.',
+ e:x=>{if(!(CHARA.includes(x.L)&&CHARA.includes(x.nav)&&x.navNo>=6))return R_('no',[`Lagna ${signType(x.L)}, navamsa ${RASHI[x.nav]} (no. ${x.navNo}).`]);
+  const p6=x.inH(6).sort((a,b)=>x.c[b].lon%30-x.c[a].lon%30);return R_('yes',['Query concerns someone abroad.',p6.length?`Planet in the 6th: ${pn(p6[0])}, ${x.R[p6[0]]?'retrograde — no return':'direct — return'}.`:'No planet just past the 7th to judge the return.'])}},
+{id:'VII.10',ch:7,t:'The woman in question',r:'The 7th occupied by the Sun, Venus or Mars: she is another\'s wife; by Jupiter, his own wife; by Mercury or the Moon, a courtesan; by Saturn, of low standing. Her age follows the nature of the Moon.',
+ e:x=>{const D={Sun:'another\'s wife',Venus:'another\'s wife',Mars:'another\'s wife',Jupiter:'his own wife',Mercury:'a courtesan',Moon:'a courtesan',Saturn:'of low standing'},p7=x.inH(7);
+  return p7.length?R_('judge',p7.map(p=>`${pn(p)} in the 7th: ${D[p]}.`)):R_('no',['No planet in the 7th.'])}},
+{id:'VII.11',ch:7,t:'Traveller\'s illness or death',r:'Saturn with a malefic in the 9th, not joined or aspected by a benefic: the traveller falls ill abroad. The same in the 8th: death of the traveller.',
+ e:x=>{const n=x.h.Saturn;if(![8,9].includes(n))return R_('no',[`Saturn in the ${ord(n)}.`]);const withM=x.mals.some(p=>p!=='Saturn'&&x.pos[p]===x.pos.Saturn),bInf=x.bens.some(p=>x.pos[p]===x.pos.Saturn||x.aspS(p,x.pos.Saturn));
+  return withM&&!bInf?R_('yes',[n===9?'Illness abroad.':'Grave danger to the traveller.']):R_('no',[`Saturn in the ${ord(n)}, ${withM?'with':'without'} a malefic, ${bInf?'with':'without'} benefic influence.`])}},
+{id:'VII.12',ch:7,t:'Father abroad has moved on',r:'The Sun with a benefic in the 8th, aspected by benefics: the querist\'s father, who went abroad, has left that country for another.',
+ e:x=>{if(x.h.Sun!==8)return R_('no',[`Sun in the ${ord(x.h.Sun)}.`]);const w=x.bens.some(p=>x.pos[p]===x.pos.Sun),a=x.bens.some(p=>x.aspS(p,x.pos.Sun));
+  return w&&a?R_('yes',['Father has moved on to another country.']):R_('part',['Sun in the 8th, but not both joined and aspected by benefics.'])}}
+];
+// ---------- Prashna UI ----------
+const SP_QTYPES=[
+ ['','— Any (use the Adhyaya filter) —',null],
+ ['success','Success of an undertaking or plan',['I.3','I.4','II.2','II.5','IV.1','IV.2']],
+ ['job','Job, position or appointment',['I.2','I.4','II.1','II.2','IV.3']],
+ ['money','Wealth, business or gain',['I.3','IV.3','IV.4','IV.2']],
+ ['journey','Should I travel? / A journey',['I.2','II.1','II.2','II.5','II.9','VII.9']],
+ ['enemy','Will the opponent come or attack?',['II.3','II.4','II.6','II.7','II.8','II.10','II.11','II.12','II.13','II.17']],
+ ['conflict','Outcome of a dispute or conflict',['II.3','III.1','III.2','III.3','III.4']],
+ ['return','Return of an absent person or traveller',['I.2','I.5','II.14','II.15','II.16','III.5','V.1','V.2','V.3','V.4','V.5','VII.9','VII.11','VII.12']],
+ ['lost','Lost or stolen article',['I.5','I.7','VI.1','VI.2','VI.3','VI.4','VI.5']],
+ ['health','Illness and recovery',['II.1','II.2','IV.5']],
+ ['marriage','Marriage',['VII.1','VII.2','IV.4','VII.10']],
+ ['child','Pregnancy or the sex of a child',['VII.1','VII.5']],
+ ['rain','Rain',['VII.3','VII.4']],
+ ['thought','Whom or what the querent has in mind',['I.6','I.7','VII.6','VII.7','VII.8']]];
+let pType='';
+
+let pCtx=null,pCh=0,pShow='applies';
+const ST={yes:['Applies','#1f9a52'],part:['Partly','#c98a00'],no:['Not met','#8a8d9a'],info:['Reading','#1f2463'],time:['Timing','#6b3fa0'],judge:['For judgment','#b5121b']};
+function pReadPlace(){return{date:$('pDate').value,time:$('pTime').value||'12:00:00',lat:parseFloat($('pLat').value),lon:parseFloat($('pLon').value),tz:parseFloat($('pTz').value),zone:$('pZone').value.trim(),place:$('pPlace').value.trim()}}
+function pAuto(){const z=$('pZone').value.trim();if(!z||!$('pDate').value)return;try{$('pTz').value=tzOffset(z,$('pDate').value,$('pTime').value)}catch(e){}}
+function pNow(){const z=$('pZone').value.trim()||'Asia/Kolkata';let d=new Date(),parts;
+  try{parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:z,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]))}catch(e){parts=null}
+  if(parts){$('pDate').value=`${parts.year}-${parts.month}-${parts.day}`;$('pTime').value=`${parts.hour}:${parts.minute}:${parts.second}`}pAuto()}
+function renderPrashna(){
+  const f=pReadPlace();if(!f.date||[f.lat,f.lon,f.tz].some(v=>!isFinite(v))){$('pMsg').textContent='Choose a place (or enter latitude, longitude and UTC offset).';return}
+  if(!TIME_RE.test(f.time)){$('pMsg').textContent='Enter the query time as HH:MM:SS (24-hour).';return}$('pMsg').textContent='';
+  try{localStorage.setItem('gochar-pplace',JSON.stringify({place:f.place,lat:f.lat,lon:f.lon,zone:f.zone,tz:f.tz}))}catch(e){}
+  const jd=jdLocal(f.date,f.time,f.tz),x=buildCtx(jd,f.lat,f.lon);pCtx=x;
+  const items=PL_ALL.map(p=>({p,lon:x.c[p].lon,R:x.c[p].R}));
+  drawChart($('pChart'),items,x.L,`<strong>Prashna</strong>${f.date}<br>${f.time}`);
+  $('pHead').textContent=`${f.date} ${f.time} (UTC${f.tz>=0?'+':''}${f.tz}) · ${f.place||`${f.lat}, ${f.lon}`}`;
+  const tithi=Math.floor(x.el/12)+1;
+  const fac=[['Lagna',`${RASHI[x.L]} ${dms(x.c.asc%30)} — ${signType(x.L)}, ${rising(x.L)}, ${footed(x.L)}${WATERY.includes(x.L)?', watery':''}, ${x.L%2===0?'male':'female'}${x.lagStrong?', strong':''}`],
+   ['Rising navamsa',`${RASHI[x.nav]} (no. ${x.navNo}${x.varg?', vargottama':''}) — ${signType(x.nav)}, lord ${pn(LORDS[x.nav])}; ${navKind(x)}`],
+   ['Rising drekkana',`${x.drek} (${['first','middle','last'][x.drek-1]}), lord ${pn(LORDS[(x.L+(x.drek-1)*4)%12])}`],
+   ['Moon',`${RASHI[x.pos.Moon]}, ${ord(x.h.Moon)} house — ${x.wax?'waxing (benefic)':'waning (malefic)'}${x.full?', full':''}; tithi ${tithi} (${tithiName(tithi)})`],
+   ['Benefics',lst(x.bens)],['Malefics',lst(x.mals)+(x.mals.includes('Mercury')?' (Mercury joined with a malefic)':'')],
+   ['Strength order (approx.)',x.rank.map(pn).join(' › ')],
+   ['Houses',G7.map(p=>`${PL[p][0]} ${x.h[p]}${x.R[p]?'℞':''}`).join(' · ')]];
+  $('pFac').tBodies[0].innerHTML=fac.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${esc(b)}</td></tr>`).join('');
+  renderRules();
+}
+function renderRules(){
+  const book=pShow==='book',qt=SP_QTYPES.find(q=>q[0]===pType),ids=qt&&qt[2];
+  const rules=ids?ids.map(id=>SP_RULES.find(r=>r.id===id)):SP_RULES.filter(r=>!pCh||r.ch===pCh);let n=0;
+  const html=rules.map(r=>{let res=null;if(!book&&r.e&&pCtx){try{res=r.e(pCtx)}catch(err){res=R_('info',['Could not evaluate.'])}}
+    if(pShow==='applies'&&(!res||res.st==='no'))return'';n++;const s=res?ST[res.st]:null;
+    return `<article class="rule"><header><b class="rid">SP ${r.id}</b><span class="rt">${esc(r.t)}</span>${s?`<span class="rst" style="background:${s[1]}">${s[0]}</span>`:''}</header>
+      <p class="rr">${esc(r.r)}</p>${res?`<ul class="ro">${res.out.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}</article>`}).join('');
+  $('pRules').innerHTML=html||'<p class="mute">No rules apply in this chart for this Adhyaya. Choose “All rules” to see every rule with its result.</p>';
+  $('pChDesc').textContent=ids?`Slokas for: ${qt[1]}`:pCh?`Adhyaya ${SP_CH[pCh-1][0]}: ${SP_CH[pCh-1][1]}`:'';
+  $('pCount').textContent=book?`${rules.length} slokas`:pShow==='applies'?`${n} of ${rules.length} rules apply or give a reading`:`${rules.length} rules`;
+}
+function prashnaInit(){
+  $('pChips').innerHTML=`<button type="button" class="chip" data-c="0" aria-pressed="true">All Adhyayas</button>`+SP_CH.map((c,i)=>`<button type="button" class="chip" data-c="${i+1}" aria-pressed="false" title="${esc(c[1])}">${c[0]} · ${esc(c[1].split(' — ')[0])}</button>`).join('');
+  $('pType').innerHTML=SP_QTYPES.map(q=>`<option value="${q[0]}">${esc(q[1])}</option>`).join('');
+  $('pType').onchange=e=>{pType=e.target.value;if(pType){pCh=0;[...$('pChips').children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.c==='0'))}renderRules()};
+  const showQ=()=>{const q=$('pQ').value.trim();$('pQshow').textContent=q?`Question: ${q}`:'';$('pQshow').classList.toggle('hidden',!q)};$('pQ').oninput=showQ;
+  $('pChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;pCh=+b.dataset.c;pType='';$('pType').value='';[...$('pChips').children].forEach(c=>c.setAttribute('aria-pressed',c===b));
+    renderRules()};
+  ['pShA','pShAll','pShBook'].forEach(id=>$(id).onclick=()=>{pShow={pShA:'applies',pShAll:'all',pShBook:'book'}[id];['pShA','pShAll','pShBook'].forEach(j=>$(j).setAttribute('aria-pressed',j===id));renderRules()});
+  // place search (reuses the worldwide search helpers)
+  const inp=$('pPlace');let tmr=null,items=[],seq=0;
+  const show=(arr,note)=>{items=arr;const box=$('pSug');if(!arr.length&&!note){box.classList.add('hidden');return}
+    box.innerHTML=arr.map((it,i)=>`<div role="option" data-i="${i}">${esc(it.label)}<small>${esc(it.sub)}</small></div>`).join('')+(note?`<div class="sh">${esc(note)}</div>`:'');box.classList.remove('hidden')};
+  const pick=i=>{const it=items[i];if(!it)return;inp.value=it.label;$('pLat').value=it.lat.toFixed(4);$('pLon').value=it.lon.toFixed(4);$('pZone').value=it.zone||'';if(it.zone)pAuto();else $('pTz').value=it.tz??'';show([]);renderPrashna()};
+  inp.oninput=()=>{clearTimeout(tmr);const q=inp.value.trim();if(!q){show([]);return}tmr=setTimeout(async()=>{const s=++seq,loc=localMatches(q);show(loc,q.length>=3?'Searching worldwide…':'');if(q.length<3)return;
+    try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&format=json&name='+encodeURIComponent(q));if(!r.ok)throw 0;const j=await r.json();if(s!==seq)return;
+      const web=(j.results||[]).map(x=>({label:[x.name,x.admin1,x.country].filter(Boolean).join(', '),sub:`${(+x.latitude).toFixed(2)}, ${(+x.longitude).toFixed(2)} · ${x.timezone||''}`,lat:+x.latitude,lon:+x.longitude,zone:x.timezone||''}));
+      show([...web,...loc.filter(l=>!web.some(w=>Math.abs(w.lat-l.lat)<0.05&&Math.abs(w.lon-l.lon)<0.05))])}catch(e){if(s===seq)show(loc,'Worldwide search unavailable here. Built-in cities shown.')}},350)};
+  $('pSug').onmousedown=e=>{const o=e.target.closest('[role=option]');if(o){e.preventDefault();pick(+o.dataset.i)}};inp.onblur=()=>setTimeout(()=>show([]),150);
+  $('pTime').oninput=e=>{const f=fmtTime(e.target.value);if(f!==e.target.value)e.target.value=f};
+  ['pDate','pTime'].forEach(id=>$(id).onchange=()=>{pAuto();renderPrashna()});['pLat','pLon','pTz'].forEach(id=>$(id).onchange=renderPrashna);$('pZone').onchange=()=>{pAuto();renderPrashna()};
+  $('pNowB').onclick=()=>{pNow();renderPrashna()};
+  $('pcN').onclick=()=>{chartStyle='north';try{localStorage.setItem('gochar-cs','north')}catch(e){}pSync();renderPrashna()};$('pcS').onclick=()=>{chartStyle='south';try{localStorage.setItem('gochar-cs','south')}catch(e){}pSync();renderPrashna()};
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('gochar-pplace')||'null')}catch(e){}
+  const pl=saved||{place:'New Delhi, India',lat:28.6139,lon:77.209,zone:'Asia/Kolkata',tz:5.5};
+  $('pPlace').value=pl.place||'';$('pLat').value=pl.lat;$('pLon').value=pl.lon;$('pZone').value=pl.zone||'';$('pTz').value=pl.tz;
+  pNow();pSync();renderPrashna();
+}
+function pSync(){$('pcN').setAttribute('aria-pressed',chartStyle==='north');$('pcS').setAttribute('aria-pressed',chartStyle!=='north')}
+
+// ---------- Panchang, Avakahada, Vimshottari, Tara/Chandra bala ----------
+const VARA=['Ravivara (Sunday)','Somavara (Monday)','Mangalavara (Tuesday)','Budhavara (Wednesday)','Guruvara (Thursday)','Shukravara (Friday)','Shanivara (Saturday)'];
+const VARA_LORD=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'];
+const HORA_SEQ=['Sun','Venus','Mercury','Moon','Saturn','Jupiter','Mars'];
+const YOGA=['Vishkambha','Priti','Ayushman','Saubhagya','Shobhana','Atiganda','Sukarma','Dhriti','Shula','Ganda','Vriddhi','Dhruva','Vyaghata','Harshana','Vajra','Siddhi','Vyatipata','Variyana','Parigha','Shiva','Siddha','Sadhya','Shubha','Shukla','Brahma','Indra','Vaidhriti'];
+const KAR_MOV=['Bava','Balava','Kaulava','Taitila','Gara','Vanija','Vishti (Bhadra)'];
+const karanaName=k=>k===0?'Kimstughna':k>=57?['Shakuni','Chatushpada','Naga'][k-57]:KAR_MOV[(k-1)%7];
+const LMONTH=['Chaitra','Vaishakha','Jyeshtha','Ashadha','Shravana','Bhadrapada','Ashwin','Kartika','Margashirsha','Pausha','Magha','Phalguna'];
+const GANA=['Deva','Manushya','Rakshasa','Manushya','Deva','Manushya','Deva','Deva','Rakshasa','Rakshasa','Manushya','Manushya','Deva','Rakshasa','Deva','Rakshasa','Deva','Rakshasa','Rakshasa','Manushya','Manushya','Deva','Rakshasa','Rakshasa','Manushya','Manushya','Deva'];
+const NADI_SEQ=['Adi','Madhya','Antya','Antya','Madhya','Adi'];const nadiOf=n=>NADI_SEQ[n%6];
+const YONI=['Horse','Elephant','Sheep','Serpent','Serpent','Dog','Cat','Sheep','Cat','Rat','Rat','Cow','Buffalo','Tiger','Buffalo','Tiger','Deer','Deer','Dog','Monkey','Mongoose','Monkey','Lion','Horse','Lion','Cow','Elephant'];
+const VARNA=['Kshatriya','Vaishya','Shudra','Brahmin','Kshatriya','Vaishya','Shudra','Brahmin','Kshatriya','Vaishya','Shudra','Brahmin'];
+const vashyaOf=(s,deg)=>[0,1].includes(s)?'Chatushpada':s===8?(deg<15?'Manava':'Chatushpada'):s===9?(deg<15?'Chatushpada':'Jalachara'):[2,5,6,10].includes(s)?'Manava':[3,11].includes(s)?'Jalachara':s===4?'Vanachara':'Keeta';
+const SYL=['Chu Che Cho La','Li Lu Le Lo','A I U E','O Va Vi Vu','Ve Vo Ka Ki','Ku Gha Na Chha','Ke Ko Ha Hi','Hu He Ho Da','Di Du De Do','Ma Mi Mu Me','Mo Ta Ti Tu','Te To Pa Pi','Pu Sha Na Tha','Pe Po Ra Ri','Ru Re Ro Ta','Ti Tu Te To','Na Ni Nu Ne','No Ya Yi Yu','Ye Yo Bha Bhi','Bhu Dha Pha Dha','Bhe Bho Ja Ji','Ju Je Jo Gha','Ga Gi Gu Ge','Go Sa Si Su','Se So Da Di','Du Tha Jha Na','De Do Cha Chi'];
+const DASA=[['Ketu',7],['Venus',20],['Sun',6],['Moon',10],['Mars',7],['Rahu',18],['Jupiter',16],['Saturn',19],['Mercury',17]];
+const TARA=['Janma','Sampat','Vipat','Kshema','Pratyari','Sadhaka','Naidhana','Mitra','Parama Mitra'],TARA_GOOD=[0,1,0,1,0,1,0,1,1];
+const YR=365.25;
+function sunTropUT(jd){return(EPH.lon('Sun',jd)+EPH.lahiri(jd)+360)%360}
+function riseSet(dateStr,lat,lon,tz,set){ // JD (UT) of sunrise or sunset on the local civil date
+  const D2R=Math.PI/180;let jd=jdLocal(dateStr,set?'18:00':'06:00',tz);
+  for(let i=0;i<5;i++){const T=(jd-2451545)/36525,lam=sunTropUT(jd)*D2R,eps=(23.4392911-0.0130042*T)*D2R;
+    const ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)),dec=Math.asin(Math.sin(eps)*Math.sin(lam));
+    const cosH=(Math.sin(-0.8333*D2R)-Math.sin(lat*D2R)*Math.sin(dec))/(Math.cos(lat*D2R)*Math.cos(dec));if(Math.abs(cosH)>1)return null;
+    const H=Math.acos(cosH)/D2R,gmst=((280.46061837+360.98564736629*(jd-2451545))%360+360)%360,ha=(((gmst+lon-ra/D2R)%360)+540)%360-180;
+    jd+=((set?H:-H)-ha)/360.98564736629}
+  return jd}
+const shiftDate=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const localHM=(jd,tz)=>{const d=new Date((jd-2440587.5)*864e5+tz*3600e3);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())};
+const elongAt=jd=>((EPH.lon('Moon',jd)-EPH.lon('Sun',jd))%360+360)%360;
+function newMoonBefore(jd){let t=jd-elongAt(jd)/12.19;for(let i=0;i<6;i++){let e=elongAt(t);if(e>180)e-=360;t-=e/12.19}return t}
+function panchang(jd,dateStr,lat,lon,tz){
+  const el=elongAt(jd),sunL=EPH.lon('Sun',jd),moonL=EPH.lon('Moon',jd),ti=Math.floor(el/12)+1;
+  const yogaI=Math.floor(((sunL+moonL)%360)/(40/3)),kar=Math.floor(el/6),nk=Math.floor(moonL/(40/3));
+  let sr=riseSet(dateStr,lat,lon,tz,false),ss=riseSet(dateStr,lat,lon,tz,true),vDate=dateStr;
+  const [y,m,d]=dateStr.split('-').map(Number);let wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();
+  if(sr&&jd<sr){wd=(wd+6)%7;vDate=shiftDate(dateStr,-1)}
+  const srV=riseSet(vDate,lat,lon,tz,false),ssV=riseSet(vDate,lat,lon,tz,true),srN=riseSet(shiftDate(vDate,1),lat,lon,tz,false);
+  let hora=null,ishta=null;
+  if(srV&&ssV&&srN){const dayLen=(ssV-srV)/12,nightLen=(srN-ssV)/12,k=jd<ssV?Math.floor((jd-srV)/dayLen):12+Math.floor((jd-ssV)/nightLen);
+    hora=HORA_SEQ[(HORA_SEQ.indexOf(VARA_LORD[wd])+k)%7];const mins=(jd-srV)*1440,gh=mins/24;ishta=`${Math.floor(gh)} ghati ${Math.floor((gh%1)*60)} pala`}
+  const nm=newMoonBefore(jd),nm2=newMoonBefore(nm+31),s1=sg(EPH.lon('Sun',nm)),s2=sg(EPH.lon('Sun',nm2));
+  const mi=(s1+1)%12,adhika=s1===s2,ama=LMONTH[mi],pur=el>=180?LMONTH[(mi+1)%12]:ama;
+  const shaka=y-78-((m<=4&&mi>=8)?1:0);
+  return{ti,el,yoga:YOGA[yogaI],karana:karanaName(kar),nk,pada:Math.floor((moonL%(40/3))/(10/3))+1,moonL,sunL,wd,hora,ishta,sr,ss,
+    month:`${adhika?'Adhika ':''}${ama} (amanta)${pur!==ama?` · ${pur} (purnimanta)`:''}`,paksha:el<180?'Shukla':'Krishna',shaka,vikram:shaka+135,ayan:EPH.lahiri(jd)}}
+const dmsA=x=>{const d=Math.floor(x),mm=Math.floor((x-d)*60),ss=Math.round(((x-d)*60-mm)*60);return `${d}°${pad(mm)}′${pad(ss)}″`};
+function vimshottari(moonL,birthJd){
+  const nk=Math.floor(moonL/(40/3)),frac=(moonL%(40/3))/(40/3),i0=nk%9,list=[];let t=birthJd-frac*DASA[i0][1]*YR;
+  for(let k=0;k<9*2;k++){const [p,y]=DASA[(i0+k)%9];list.push({p,y,s:t,e:t+y*YR});t+=y*YR;if(t>birthJd+120*YR)break}
+  return{list,balance:(1-frac)*DASA[i0][1],lord:DASA[i0][0]}}
+const jdDate=jd=>new Date((jd-2440587.5)*864e5).toISOString().slice(0,10);
+const ymd=yrs=>{const y=Math.floor(yrs),mf=(yrs-y)*12,m=Math.floor(mf),d=Math.round((mf-m)*30.44);return `${y}y ${m}m ${d}d`};
+function renderBirthPanch(){
+  if(!natal){$('panOut').classList.add('hidden');$('panEmpty').classList.remove('hidden');return}
+  $('panOut').classList.remove('hidden');$('panEmpty').classList.add('hidden');const tjd=EPH.jdFromUTC(Date.now());
+  const n=natal,bp=panchang(n.jd,n.date,n.lat,n.lon,n.tz);
+  $('panTitle').textContent=`${n.name} — birth Panchang`;$('panSub').textContent=`${n.date} ${n.time} (UTC${n.tz>=0?'+':''}${n.tz}) · ${n.place||`${n.lat}, ${n.lon}`}`;
+  const row=(k,a)=>`<tr><th scope="row">${k}</th><td>${a}</td></tr>`;
+  const vr=p=>`${VARA[p.wd]} — lord ${pn(VARA_LORD[p.wd])}`,tt=p=>`${p.paksha} ${tithiName(p.ti).replace(/^(Shukla|Krishna) /,'')} (${p.ti})`,nkS=p=>`${NAK[p.nk]} pada ${p.pada} — lord ${pn(DASA[p.nk%9][0])}`;
+  $('panT').tBodies[0].innerHTML=[
+    row('Vara',vr(bp)),row('Tithi',tt(bp)),row('Paksha',bp.paksha),row('Nakshatra',nkS(bp)),row('Yoga',bp.yoga),row('Karana',bp.karana),
+    row('Sunrise / sunset',bp.sr?`${localHM(bp.sr,n.tz)} / ${localHM(bp.ss,n.tz)}`:'—'),
+    row('Ishta kala (from sunrise)',bp.ishta||'—'),row('Hora lord',bp.hora?pn(bp.hora):'—'),
+    row('Lunar month',bp.month),row('Shaka / Vikram samvat',`${bp.shaka} / ${bp.vikram}`),
+    row('Sun / Moon rashi',`${RASHI[sg(bp.sunL)]} / ${RASHI[sg(bp.moonL)]}`),
+    row('Lahiri ayanamsha',dmsA(bp.ayan))].join('');
+  // Avakahada
+  const nk=bp.nk,ms=sg(bp.moonL);
+  $('avak').tBodies[0].innerHTML=[['Janma nakshatra',`${NAK[nk]} pada ${bp.pada}`],['Nakshatra lord',pn(DASA[nk%9][0])],['Janma rashi',`${RASHI[ms]} — lord ${pn(LORDS[ms])}`],
+   ['Lagna',`${RASHI[n.lag]} — lord ${pn(LORDS[n.lag])}`],['Varna',VARNA[ms]],['Vashya',vashyaOf(ms,bp.moonL%30)],['Yoni',YONI[nk]],['Gana',GANA[nk]],['Nadi',nadiOf(nk)],
+   ['Name syllable (namakshara)',`${SYL[nk].split(' ')[bp.pada-1]} (pada ${bp.pada} of ${SYL[nk]})`]].map(([a,b])=>`<tr><th scope="row">${a}</th><td>${esc(b)}</td></tr>`).join('');
+  // Vimshottari
+  const v=vimshottari(bp.moonL,n.jd),cur=v.list.find(x=>tjd>=x.s&&tjd<x.e);
+  let ad='';if(cur){const i0=DASA.findIndex(d=>d[0]===cur.p);let s=cur.s;const subs=[];for(let k=0;k<9;k++){const [p,y]=DASA[(i0+k)%9],len=cur.y*y/120*YR;subs.push({p,s,e:s+len});s+=len}
+    const ca=subs.find(x=>tjd>=x.s&&tjd<x.e);ad=`<p class="small"><b>Running now:</b> ${pn(cur.p)} mahadasha, ${ca?pn(ca.p):'—'} antardasha (${ca?jdDate(ca.s)+' → '+jdDate(ca.e):''}).</p>
+     <details><summary>Antardashas of ${pn(cur.p)} mahadasha</summary><table class="mini"><tbody>${subs.map(x=>`<tr class="${x===ca?'act':''}"><td>${pn(cur.p)}–${pn(x.p)}</td><td class="n">${jdDate(x.s)}</td><td class="n">${jdDate(x.e)}</td></tr>`).join('')}</tbody></table></details>`}
+  $('dasa').innerHTML=`<p class="small">Balance at birth: <b>${pn(v.lord)} ${ymd(v.balance)}</b> (Moon in ${NAK[nk]}, lord ${pn(v.lord)}).</p>${ad}
+   <table class="mini"><thead><tr><th>Mahadasha</th><th>Years</th><th>From</th><th>To</th></tr></thead><tbody>${v.list.map((x,i)=>`<tr class="${x===cur?'act':''}"><td><span class="tag" style="background:${PL[x.p][2]}">${PL[x.p][0]}</span> ${pn(x.p)}</td><td class="n">${i===0?v.balance.toFixed(1)+' of '+x.y:x.y}</td><td class="n">${jdDate(Math.max(x.s,n.jd))}</td><td class="n">${jdDate(x.e)}</td></tr>`).join('')}</tbody></table>`;
+  }
+function renderTara(t){const n=natal,bp=panchang(n.jd,n.date,n.lat,n.lon,n.tz),nk=bp.nk;
+  // Tara and Chandra bala
+  const tm=t.Moon.lon,cb=cnt(n.moon,sg(tm)),cbGood=[1,3,6,7,10,11].includes(cb);
+  $('tara').tBodies[0].innerHTML=HP.map(p=>{const tn=Math.floor(t[p].lon/(40/3)),c=((tn-nk+27)%27)+1,ti=(c-1)%9,name=ti===0?['Janma','Anujanma','Trijanma'][Math.floor((c-1)/9)]:TARA[ti];
+    return `<tr><td><span class="tag" style="background:${PL[p][2]}">${PL[p][0]}</span> ${pn(p)}</td><td>${NAK[tn]}</td><td class="n">${c}</td><td>${TARA_GOOD[ti]?`<b class="yes">${name}</b> <span class="mute small">favourable</span>`:`<span class="bad">${name}</span> <span class="mute small">unfavourable</span>`}</td></tr>`}).join('');
+  $('cbala').innerHTML=`<b>Chandra bala:</b> transit Moon in ${RASHI[sg(tm)]}, ${ord(cb)} from the natal Moon (${RASHI[n.moon]}) — ${cbGood?'<b class="yes">favourable</b>':'<span class="bad">unfavourable</span>'} (favourable: 1, 3, 6, 7, 10, 11).`;
+}
+
+function setTab(t){if(t!=='horo'&&aTimer)stopAnim();$('calBar').classList.toggle('hidden',t!=='cal');$('calView').classList.toggle('hidden',t!=='cal');$('horoView').classList.toggle('hidden',t!=='horo');$('prashView').classList.toggle('hidden',t!=='pr');$('panView').classList.toggle('hidden',t!=='pan');
+  if(t==='pan'||t==='horo'){const f=$('hForm'),slot=$(t==='pan'?'panFormSlot':'hFormSlot');if(f.parentNode!==slot)slot.appendChild(f)}
+  $('tabCal').setAttribute('aria-pressed',t==='cal');$('tabHoro').setAttribute('aria-pressed',t==='horo');$('tabPr').setAttribute('aria-pressed',t==='pr');$('tabPan').setAttribute('aria-pressed',t==='pan');if(t==='pan')renderBirthPanch();if(t==='pr'){pSync();renderPrashna()}
   $('hcN').setAttribute('aria-pressed',chartStyle==='north');$('hcS').setAttribute('aria-pressed',chartStyle!=='north');
-  if(t==='horo')renderHoro();try{history.replaceState(null,'',t==='horo'?'#horoscope':'#calendar')}catch(e){}}
+  if(t==='horo')renderHoro();try{history.replaceState(null,'',t==='horo'?'#horoscope':t==='pr'?'#prashna':t==='pan'?'#panchang':'#calendar')}catch(e){}}
 
 D=JSON.parse(document.getElementById('gdata').textContent);init();
 }
